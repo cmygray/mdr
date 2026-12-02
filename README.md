@@ -45,6 +45,14 @@ open -a "$PWD/build/Build/Products/Debug/mdr.app" fixtures/01-korean-handoff.md
 
 | 메뉴 | 단축키 |
 |---|---|
+| 파일 > 새 탭 (빈 탭과 런처. 런처를 닫으면 빈 탭도 닫힘) | ⌘T |
+| 파일 > 열기… (파일 선택 창) | ⌘O |
+| 파일 > 빠르게 열기… (런처) | ⇧⌘P |
+| 파일 > 닫은 탭 다시 열기 | ⇧⌘T |
+| 파일 > 닫기 (지금 탭) | ⌘W |
+| 윈도우 > 다음 탭 / 이전 탭 | ⌃⇥ / ⌃⇧⇥ |
+| 윈도우 > 탭으로 이동 (그 번호의 탭 / 마지막 탭) | ⌘1~⌘8 / ⌘9 |
+| 보기 > 돌아가기 / 앞으로 가기 | ⌘[ / ⌘] |
 | 보기 > 사이드바 보기/가리기 | ⌃⌘S |
 | 보기 > 글자 크게 / 작게 / 기본 크기 | ⌘+ / ⌘- / ⌘0 |
 | 보기 > 본문 폭 넓게 / 좁게 / 기본값 | ⌥⌘] / ⌥⌘[ / ⌥⌘0 |
@@ -52,6 +60,14 @@ open -a "$PWD/build/Build/Products/Debug/mdr.app" fixtures/01-korean-handoff.md
 | 보기 > 스타일 토큰 파일 열기 | ⌥⌘, |
 | 편집 > 찾기 | ⌘F |
 | 스페이스 / ⇧스페이스 | 한 화면 아래 / 위 |
+
+### 탭과 런처
+
+문서는 늘 같은 창의 탭으로 엽니다(macOS 기본 창 탭). 열기, 최근 문서, 문서 안의 다른 마크다운 링크, `mdr://` 링크가 모두 지금 탭 바로 오른쪽에 새 탭을 만들고, 이미 열려 있는 문서이면 새 탭 대신 그 탭으로 갑니다. 창이 없으면 새 창을 엽니다. 탭을 끌어 내 따로 창을 만들 수도 있습니다.
+
+런처(⇧⌘P)는 창 위쪽에 뜨는 입력창입니다. 입력하면 열린 탭, 최근 연 로컬 문서, 지금 문서가 있는 폴더와 그 하위 폴더의 `.md`를 퍼지 검색합니다. 한글은 조합 중인 글자(예: "핸ㄷ")로도 찾습니다. 비어 있으면 열린 탭과 최근 문서를 최근 순으로 보여 줍니다. ↑↓로 고르고 ↩로 갑니다(열린 탭이면 그 탭, 아니면 새 탭). `#`으로 시작하면 지금 문서의 제목을 찾고, ↩는 목차에서 고른 것처럼 그 제목으로 이동합니다. 같은 이름의 파일은 가를 수 있을 만큼 폴더 이름을 함께 보여 줍니다. 원격 문서는 열려 있는 탭만 후보이고, 서버 기기 이름을 함께 보여 줍니다. 큰 폴더는 가까운 폴더부터 훑다가 상한(파일 5,000개, 폴더 4,000개, 1.5초)에서 멈추며, 홈 폴더의 데스크탑·문서·다운로드·Library처럼 macOS가 접근 허락을 묻는 폴더에는 바깥에서 들어가지 않습니다.
+
+⌘[는 문서 안 링크(각주, `#제목`)로 이동하기 전 자리로 돌아가고, ⌘]는 되돌린 이동을 다시 합니다. 링크로 연 탭에서 더 돌아갈 곳이 없으면 ⌘[가 그 탭을 연 탭으로 갑니다.
 
 글자 크기, 본문 폭, 모양은 앱 설정으로 기억합니다. 읽던 자리는 문서마다 기억합니다(로컬 문서는 파일 경로, 원격 문서는 기기와 문서 경로로 가립니다).
 
@@ -186,7 +202,7 @@ mdr stop                     # 서버를 끝냅니다. 이전에 출력한 링�
 ## 검증
 
 ```sh
-scripts/verify.sh          # 1단계: 조판과 앱 동작을 스냅숏과 측정값으로 확인 → output/verify/ (판정 요약은 SUMMARY.txt)
+scripts/verify.sh          # 조판과 앱 동작(탭과 런처 포함)을 스냅숏과 측정값으로 확인 → output/verify/ (판정 요약은 SUMMARY.txt)
 scripts/verify-remote.sh   # 2단계: 실제 서버와 앱으로 원격 문서를 확인 → output/verify-remote/ (판정 요약은 SUMMARY.txt)
 scripts/verify-linux.sh    # 2단계: Linux용 바이너리를 Docker 컨테이너에서 실행 → output/verify-remote/linux-<arch>.txt
 scripts/build-cli.sh test  # Go 테스트(서버의 보안 경계 4개, 서버의 수명)
@@ -232,16 +248,17 @@ Sources/MdrKit/
   Style/                 토큰, 글꼴, 스타일 해석기
   Render/                블록 모델 → attributed string, 표·코드 블록·이미지 첨부, 장식 그리기
   Source/                문서의 출처: 로컬 파일과 원격 서버(DocumentFeed), mdr:// 링크, 링크 규칙, 원격 이미지
+  Launcher/              런처의 퍼지 검색(한글 자모 단위), 같은 이름을 가르는 경로, 폴더 탐색
   Resources/             기본 토큰(tokens.json), 번들 글꼴
 Tests/MdrKitTests/       단위 테스트
-App/macOS/               macOS 앱 (창, 본문 view, 목차, 토큰 감시, 스냅숏 자동화)
+App/macOS/               macOS 앱 (창과 탭, 런처, 본문 view, 목차, 토큰 감시, 스냅숏 자동화)
 cli/                     mdr 명령과 서버 (Go)
   main.go, mode.go         명령 본체, 바로 열지 링크를 낼지 정하기
   internal/server/         앱에게 파일을 내주는 HTTP 서버. 프로토콜은 server.go 머리말에 있습니다
   internal/daemon/         서버의 수명(필요할 때 띄우기, 쓰이지 않으면 끝내기)과 제어 소켓
   internal/tailnet/        Tailscale에게 이 기기의 주소와 상대의 계정을 묻기
 project.yml              XcodeGen 프로젝트 정의
-fixtures/                비교 기준 문서. remote/는 원격 문서 확인용. 출처와 라이선스는 NOTICE.md
+fixtures/                비교 기준 문서. remote/는 원격 문서 확인용, tabs/는 탭과 런처 확인용. 출처와 라이선스는 NOTICE.md
 scripts/                 빌드, 스냅숏, 검증, 비교, 속도 측정, 개인 정보 점검, fixture 그림 그리기
 output/                  검증·비교·측정 결과
 docs/                    설계(handoff.md)와 진행 기록(progress.md)
