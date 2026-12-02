@@ -1,0 +1,299 @@
+{
+  "allLineBreaks" : {
+    "breaks" : 42,
+    "forcedByLongWord" : 0,
+    "insideWord" : 0,
+    "samples" : [
+
+    ]
+  },
+  "backgroundRGB" : [
+    0.9882352941176471,
+    0.9882352941176471,
+    0.98039215686274506
+  ],
+  "bodyFont" : "PretendardVariable-Regular",
+  "bodyLeft" : 158,
+  "bodyLineBreaks" : {
+    "breaks" : 42,
+    "forcedByLongWord" : 0,
+    "insideWord" : 0,
+    "samples" : [
+
+    ]
+  },
+  "bodyLineHeight" : 27,
+  "bodyMaxLineWidth" : 477,
+  "bodySize" : 16,
+  "charactersPerHangulLine" : {
+    "count" : 42,
+    "max" : 44,
+    "mean" : 42.5,
+    "median" : 43,
+    "p10" : 42,
+    "p90" : 43
+  },
+  "charactersPerLine" : {
+    "count" : 42,
+    "max" : 44,
+    "mean" : 42.5,
+    "median" : 43,
+    "p10" : 42,
+    "p90" : 43
+  },
+  "codeBlockCount" : 0,
+  "contextMenuActions" : [
+    "copy:"
+  ],
+  "documentCount" : 2,
+  "documentHeight" : 2965,
+  "feedState" : "live",
+  "fontScale" : 1,
+  "footnoteCount" : 1,
+  "fullLayoutMs" : 0.10000000000000001,
+  "headings" : [
+    {
+      "gapAbove" : -1,
+      "gapBelow" : 14,
+      "level" : 1,
+      "size" : 33
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    }
+  ],
+  "imageCount" : 0,
+  "imagePixelWidths" : [
+
+  ],
+  "launchMs" : {
+    "appInit" : 35.399999999999999,
+    "didFinishLaunching" : 198.80000000000001,
+    "displayed" : 146.30000000000001,
+    "fontsRegistered" : 39.100000000000001,
+    "main" : 6.4000000000000004,
+    "parsed" : 71.799999999999997,
+    "read" : 70.599999999999994,
+    "rendered" : 145.80000000000001,
+    "renderStart" : 134.90000000000001,
+    "tokensLoaded" : 39.899999999999999,
+    "willFinishLaunching" : 46,
+    "windowInitEnd" : 129.5,
+    "windowInitStart" : 89.400000000000006,
+    "windowReady" : 134.80000000000001,
+    "windowShown" : 191.80000000000001
+  },
+  "measure" : 496,
+  "measuredBodyLineHeights" : [
+    27
+  ],
+  "measureScale" : 1,
+  "notice" : "",
+  "outlineCount" : 6,
+  "pendingImageAttachments" : 0,
+  "positionKey" : "<repo>\/fixtures\/tabs\/index.md",
+  "quoteParagraphCount" : 0,
+  "scheme" : "light",
+  "script" : "hangul",
+  "scrollOffset" : 2308,
+  "shiftCommandT" : [
+    "닫은 탭 다시 열기"
+  ],
+  "sidebarCollapsed" : false,
+  "source" : "<repo>\/fixtures\/tabs\/index.md",
+  "statusHistory" : [
+
+  ],
+  "steps" : [
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "시작",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 0
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "scrollTo:셋째 절",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 929,
+      "topHeading" : "셋째 절",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 1,
+      "step" : "click:두 번째 문서로",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "click:첫 문서로",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 929,
+      "topHeading" : "셋째 절",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 1,
+      "step" : "perform:selectTabByNumber:@2",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "perform:goBack:",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 929,
+      "topHeading" : "셋째 절",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 1,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "click:1",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 1800,
+      "topHeading" : "다섯째 절",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 1,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "perform:goBack:",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 1,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "perform:goForward:",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 1800,
+      "topHeading" : "다섯째 절",
+      "windowGroups" : 1
+    }
+  ],
+  "tableCount" : 0,
+  "tableLineBreaks" : {
+    "breaks" : 0,
+    "forcedByLongWord" : 0,
+    "insideWord" : 0,
+    "samples" : [
+
+    ]
+  },
+  "textContainerInset" : [
+    158,
+    194.5
+  ],
+  "textLength" : 2125,
+  "tokenError" : "",
+  "tokenReloads" : 0,
+  "topCharacterIndex" : 1800,
+  "topHeading" : "다섯째 절",
+  "viewWidth" : 812,
+  "windowSubtitle" : "",
+  "windowTitle" : "index.md"
+}

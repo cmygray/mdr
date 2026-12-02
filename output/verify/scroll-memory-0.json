@@ -51,7 +51,7 @@
   "feedState" : "live",
   "fontScale" : 1,
   "footnoteCount" : 8,
-  "fullLayoutMs" : 27.399999999999999,
+  "fullLayoutMs" : 29.5,
   "headings" : [
     {
       "gapAbove" : -1,
@@ -247,21 +247,21 @@
     1200
   ],
   "launchMs" : {
-    "appInit" : 31.600000000000001,
-    "didFinishLaunching" : 233.59999999999999,
-    "displayed" : 201.59999999999999,
-    "fontsRegistered" : 35.299999999999997,
-    "main" : 5.9000000000000004,
-    "parsed" : 62.899999999999999,
-    "read" : 58.899999999999999,
-    "rendered" : 172.90000000000001,
-    "renderStart" : 154.19999999999999,
-    "tokensLoaded" : 36,
-    "willFinishLaunching" : 38.899999999999999,
-    "windowInitEnd" : 146.90000000000001,
-    "windowInitStart" : 99.599999999999994,
-    "windowReady" : 154.09999999999999,
-    "windowShown" : 230.59999999999999
+    "appInit" : 41.600000000000001,
+    "didFinishLaunching" : 282.19999999999999,
+    "displayed" : 226.19999999999999,
+    "fontsRegistered" : 45.5,
+    "main" : 6.2000000000000002,
+    "parsed" : 85.599999999999994,
+    "read" : 81.599999999999994,
+    "rendered" : 196.19999999999999,
+    "renderStart" : 175.69999999999999,
+    "tokensLoaded" : 46.399999999999999,
+    "willFinishLaunching" : 51.600000000000001,
+    "windowInitEnd" : 169.5,
+    "windowInitStart" : 120.90000000000001,
+    "windowReady" : 175.59999999999999,
+    "windowShown" : 278.89999999999998
   },
   "measure" : 496,
   "measuredBodyLineHeights" : [

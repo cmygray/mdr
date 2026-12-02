@@ -1,0 +1,1055 @@
+{
+  "allLineBreaks" : {
+    "breaks" : 2,
+    "forcedByLongWord" : 0,
+    "insideWord" : 0,
+    "samples" : [
+
+    ]
+  },
+  "backgroundRGB" : [
+    0.9882352941176471,
+    0.9882352941176471,
+    0.98039215686274506
+  ],
+  "bodyFont" : "PretendardVariable-Regular",
+  "bodyLeft" : 158,
+  "bodyLineBreaks" : {
+    "breaks" : 2,
+    "forcedByLongWord" : 0,
+    "insideWord" : 0,
+    "samples" : [
+
+    ]
+  },
+  "bodyLineHeight" : 27,
+  "bodyMaxLineWidth" : 477,
+  "bodySize" : 16,
+  "charactersPerHangulLine" : {
+    "count" : 2,
+    "max" : 43,
+    "mean" : 42.5,
+    "median" : 43,
+    "p10" : 42,
+    "p90" : 43
+  },
+  "charactersPerLine" : {
+    "count" : 2,
+    "max" : 43,
+    "mean" : 42.5,
+    "median" : 43,
+    "p10" : 42,
+    "p90" : 43
+  },
+  "codeBlockCount" : 0,
+  "contextMenuActions" : [
+    "copyLink:",
+    "copy:"
+  ],
+  "documentCount" : 3,
+  "documentHeight" : 645,
+  "feedState" : "live",
+  "fontScale" : 1,
+  "footnoteCount" : 0,
+  "fullLayoutMs" : 0.10000000000000001,
+  "headings" : [
+    {
+      "gapAbove" : -1,
+      "gapBelow" : 14,
+      "level" : 1,
+      "size" : 33
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    }
+  ],
+  "imageCount" : 0,
+  "imagePixelWidths" : [
+
+  ],
+  "launchMs" : {
+    "appInit" : 36.700000000000003,
+    "didFinishLaunching" : 194.09999999999999,
+    "displayed" : 145.69999999999999,
+    "fontsRegistered" : 40.5,
+    "main" : 5.7999999999999998,
+    "parsed" : 72.900000000000006,
+    "read" : 71.599999999999994,
+    "rendered" : 145.19999999999999,
+    "renderStart" : 134.40000000000001,
+    "tokensLoaded" : 41.299999999999997,
+    "willFinishLaunching" : 46.899999999999999,
+    "windowInitEnd" : 128.90000000000001,
+    "windowInitStart" : 90.200000000000003,
+    "windowReady" : 134.40000000000001,
+    "windowShown" : 186.90000000000001
+  },
+  "measure" : 496,
+  "measuredBodyLineHeights" : [
+    27
+  ],
+  "measureScale" : 1,
+  "notice" : "",
+  "outlineCount" : 2,
+  "pendingImageAttachments" : 0,
+  "positionKey" : "<repo>\/fixtures\/tabs\/notes\/second.md",
+  "quoteParagraphCount" : 0,
+  "scheme" : "light",
+  "script" : "hangul",
+  "scrollOffset" : 0,
+  "shiftCommandT" : [
+    "닫은 탭 다시 열기"
+  ],
+  "sidebarCollapsed" : false,
+  "source" : "<repo>\/fixtures\/tabs\/notes\/second.md",
+  "statusHistory" : [
+
+  ],
+  "steps" : [
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "시작",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 0
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 0.90000000000000002,
+      "launcherRowCount" : 2,
+      "launcherRows" : [
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 50.799999999999997,
+      "launcherVisible" : true,
+      "selected" : 0,
+      "step" : "perform:showLauncher:",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 0.90000000000000002,
+      "launcherRowCount" : 2,
+      "launcherRows" : [
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 50.799999999999997,
+      "launcherVisible" : true,
+      "selected" : 0,
+      "step" : "wait:1",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 0.90000000000000002,
+      "launcherRowCount" : 2,
+      "launcherRows" : [
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 50.799999999999997,
+      "launcherVisible" : true,
+      "selected" : 0,
+      "step" : "snap:<repo>\/output\/verify\/launcher-empty.png",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "READ",
+      "launcherRefreshMs" : 5.7000000000000002,
+      "launcherRowCount" : 5,
+      "launcherRows" : [
+        {
+          "detail" : "archive",
+          "tag" : "",
+          "title" : "README.md"
+        },
+        {
+          "detail" : "notes",
+          "tag" : "",
+          "title" : "README.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "archive",
+          "tag" : "",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 50.799999999999997,
+      "launcherVisible" : true,
+      "selected" : 0,
+      "step" : "type:READ",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "READ",
+      "launcherRefreshMs" : 5.7000000000000002,
+      "launcherRowCount" : 5,
+      "launcherRows" : [
+        {
+          "detail" : "archive",
+          "tag" : "",
+          "title" : "README.md"
+        },
+        {
+          "detail" : "notes",
+          "tag" : "",
+          "title" : "README.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "archive",
+          "tag" : "",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 50.799999999999997,
+      "launcherVisible" : true,
+      "selected" : 0,
+      "step" : "snap:<repo>\/output\/verify\/launcher-readme.png",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "sec",
+      "launcherRefreshMs" : 4.5,
+      "launcherRowCount" : 2,
+      "launcherRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 50.799999999999997,
+      "launcherVisible" : true,
+      "selected" : 0,
+      "step" : "type:sec",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 1,
+      "step" : "key:return",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "perform:selectTabByNumber:@1",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 6.2000000000000002,
+      "launcherRowCount" : 3,
+      "launcherRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 30.699999999999999,
+      "launcherVisible" : true,
+      "selected" : 0,
+      "step" : "perform:showLauncher:",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "지금 문서의 제목 1개  ·  ↩ 그 제목으로 이동  ·  esc 닫기",
+      "launcherQuery" : "#다섯",
+      "launcherRefreshMs" : 20.199999999999999,
+      "launcherRowCount" : 1,
+      "launcherRows" : [
+        {
+          "detail" : "##",
+          "tag" : "",
+          "title" : "다섯째 절"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 30.699999999999999,
+      "launcherVisible" : true,
+      "selected" : 0,
+      "step" : "type:#다섯",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "key:return",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 1699,
+      "topHeading" : "다섯째 절",
+      "windowGroups" : 1
+    },
+    {
+      "current" : "새 탭",
+      "documentCount" : 2,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 5.5,
+      "launcherRowCount" : 3,
+      "launcherRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 14.199999999999999,
+      "launcherVisible" : true,
+      "selected" : 1,
+      "step" : "perform:newTab:",
+      "tabs" : [
+        "index.md",
+        "새 탭",
+        "second.md"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "새 탭",
+      "documentCount" : 2,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 5.5,
+      "launcherRowCount" : 3,
+      "launcherRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 14.199999999999999,
+      "launcherVisible" : true,
+      "selected" : 1,
+      "step" : "snap:<repo>\/output\/verify\/launcher-new-tab.png",
+      "tabs" : [
+        "index.md",
+        "새 탭",
+        "second.md"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "key:escape",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 1699,
+      "topHeading" : "다섯째 절",
+      "windowGroups" : 1
+    },
+    {
+      "current" : "새 탭",
+      "documentCount" : 2,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 0.80000000000000004,
+      "launcherRowCount" : 3,
+      "launcherRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 15.5,
+      "launcherVisible" : true,
+      "selected" : 1,
+      "step" : "perform:newTab:",
+      "tabs" : [
+        "index.md",
+        "새 탭",
+        "second.md"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "새 탭",
+      "documentCount" : 2,
+      "launcherCandidates" : 5,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "old",
+      "launcherRefreshMs" : 13.300000000000001,
+      "launcherRowCount" : 2,
+      "launcherRows" : [
+        {
+          "detail" : "archive",
+          "tag" : "",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.5,
+        "files" : 5,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 15.5,
+      "launcherVisible" : true,
+      "selected" : 1,
+      "step" : "type:old",
+      "tabs" : [
+        "index.md",
+        "새 탭",
+        "second.md"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "old-plan.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 1,
+      "step" : "key:return",
+      "tabs" : [
+        "index.md",
+        "old-plan.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "지난 계획",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "old-plan.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherCandidates" : 4,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/archive 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 0.90000000000000002,
+      "launcherRowCount" : 4,
+      "launcherRows" : [
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "archive",
+          "tag" : "열린 탭",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.29999999999999999,
+        "files" : 2,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 41.899999999999999,
+      "launcherVisible" : true,
+      "selected" : 1,
+      "step" : "perform:showLauncher:",
+      "tabs" : [
+        "index.md",
+        "old-plan.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "지난 계획",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "old-plan.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherCandidates" : 4,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/archive 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "sec",
+      "launcherRefreshMs" : 6.0999999999999996,
+      "launcherRowCount" : 3,
+      "launcherRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "archive",
+          "tag" : "열린 탭",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.29999999999999999,
+        "files" : 2,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 41.899999999999999,
+      "launcherVisible" : true,
+      "selected" : 1,
+      "step" : "type:sec",
+      "tabs" : [
+        "index.md",
+        "old-plan.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "지난 계획",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 2,
+      "step" : "key:return",
+      "tabs" : [
+        "index.md",
+        "old-plan.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherCandidates" : 4,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/notes 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 1.1000000000000001,
+      "launcherRowCount" : 4,
+      "launcherRows" : [
+        {
+          "detail" : "archive",
+          "tag" : "열린 탭",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.20000000000000001,
+        "files" : 2,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 18,
+      "launcherVisible" : true,
+      "selected" : 2,
+      "step" : "perform:showLauncher:",
+      "tabs" : [
+        "index.md",
+        "old-plan.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherCandidates" : 4,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/notes 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 1.1000000000000001,
+      "launcherRowCount" : 4,
+      "launcherRows" : [
+        {
+          "detail" : "archive",
+          "tag" : "열린 탭",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.20000000000000001,
+        "files" : 2,
+        "truncated" : false
+      },
+      "launcherSelected" : 3,
+      "launcherShowMs" : 18,
+      "launcherVisible" : true,
+      "selected" : 2,
+      "step" : "key:up",
+      "tabs" : [
+        "index.md",
+        "old-plan.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherCandidates" : 4,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/notes 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 1.1000000000000001,
+      "launcherRowCount" : 4,
+      "launcherRows" : [
+        {
+          "detail" : "archive",
+          "tag" : "열린 탭",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.20000000000000001,
+        "files" : 2,
+        "truncated" : false
+      },
+      "launcherSelected" : 0,
+      "launcherShowMs" : 18,
+      "launcherVisible" : true,
+      "selected" : 2,
+      "step" : "key:down",
+      "tabs" : [
+        "index.md",
+        "old-plan.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherCandidates" : 4,
+      "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/notes 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
+      "launcherQuery" : "",
+      "launcherRefreshMs" : 1.1000000000000001,
+      "launcherRowCount" : 4,
+      "launcherRows" : [
+        {
+          "detail" : "archive",
+          "tag" : "열린 탭",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "열린 탭",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "notes",
+          "tag" : "열린 탭",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "launcherScan" : {
+        "elapsedMs" : 0.20000000000000001,
+        "files" : 2,
+        "truncated" : false
+      },
+      "launcherSelected" : 1,
+      "launcherShowMs" : 18,
+      "launcherVisible" : true,
+      "selected" : 2,
+      "step" : "key:down",
+      "tabs" : [
+        "index.md",
+        "old-plan.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    }
+  ],
+  "tableCount" : 0,
+  "tableLineBreaks" : {
+    "breaks" : 0,
+    "forcedByLongWord" : 0,
+    "insideWord" : 0,
+    "samples" : [
+
+    ]
+  },
+  "textContainerInset" : [
+    158,
+    194.5
+  ],
+  "textLength" : 154,
+  "tokenError" : "",
+  "tokenReloads" : 0,
+  "topCharacterIndex" : 0,
+  "topHeading" : "두 번째 문서",
+  "viewWidth" : 812,
+  "windowSubtitle" : "",
+  "windowTitle" : "second.md"
+}

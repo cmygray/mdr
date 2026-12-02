@@ -1,0 +1,391 @@
+{
+  "allLineBreaks" : {
+    "breaks" : 42,
+    "forcedByLongWord" : 0,
+    "insideWord" : 0,
+    "samples" : [
+
+    ]
+  },
+  "backgroundRGB" : [
+    0.9882352941176471,
+    0.9882352941176471,
+    0.98039215686274506
+  ],
+  "bodyFont" : "PretendardVariable-Regular",
+  "bodyLeft" : 158,
+  "bodyLineBreaks" : {
+    "breaks" : 42,
+    "forcedByLongWord" : 0,
+    "insideWord" : 0,
+    "samples" : [
+
+    ]
+  },
+  "bodyLineHeight" : 27,
+  "bodyMaxLineWidth" : 477,
+  "bodySize" : 16,
+  "charactersPerHangulLine" : {
+    "count" : 42,
+    "max" : 44,
+    "mean" : 42.5,
+    "median" : 43,
+    "p10" : 42,
+    "p90" : 43
+  },
+  "charactersPerLine" : {
+    "count" : 42,
+    "max" : 44,
+    "mean" : 42.5,
+    "median" : 43,
+    "p10" : 42,
+    "p90" : 43
+  },
+  "codeBlockCount" : 0,
+  "contextMenuActions" : [
+    "copyLink:",
+    "copy:"
+  ],
+  "documentCount" : 3,
+  "documentHeight" : 2145,
+  "feedState" : "live",
+  "fontScale" : 1,
+  "footnoteCount" : 1,
+  "fullLayoutMs" : 4.0999999999999996,
+  "headings" : [
+    {
+      "gapAbove" : -1,
+      "gapBelow" : 14,
+      "level" : 1,
+      "size" : 33
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    },
+    {
+      "gapAbove" : 44,
+      "gapBelow" : 11,
+      "level" : 2,
+      "size" : 27.5
+    }
+  ],
+  "imageCount" : 0,
+  "imagePixelWidths" : [
+
+  ],
+  "launchMs" : {
+    "appInit" : 39.5,
+    "didFinishLaunching" : 71.099999999999994,
+    "displayed" : 146.69999999999999,
+    "fontsRegistered" : 43.399999999999999,
+    "main" : 6.9000000000000004,
+    "parsed" : 71.299999999999997,
+    "read" : 70.099999999999994,
+    "rendered" : 146.19999999999999,
+    "renderStart" : 135.40000000000001,
+    "tokensLoaded" : 44.200000000000003,
+    "willFinishLaunching" : 47.299999999999997,
+    "windowInitEnd" : 131.19999999999999,
+    "windowInitStart" : 90,
+    "windowReady" : 135.40000000000001,
+    "windowShown" : 195
+  },
+  "measure" : 496,
+  "measuredBodyLineHeights" : [
+    27
+  ],
+  "measureScale" : 1,
+  "notice" : "",
+  "outlineCount" : 6,
+  "pendingImageAttachments" : 0,
+  "positionKey" : "<repo>\/fixtures\/tabs\/index.md",
+  "quoteParagraphCount" : 0,
+  "scheme" : "light",
+  "script" : "hangul",
+  "scrollOffset" : 0,
+  "shiftCommandT" : [
+    "닫은 탭 다시 열기"
+  ],
+  "sidebarCollapsed" : false,
+  "source" : "<repo>\/fixtures\/tabs\/index.md",
+  "statusHistory" : [
+
+  ],
+  "steps" : [
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "시작",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 0
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 1,
+      "step" : "open:<repo>\/fixtures\/tabs\/notes\/second.md",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "old-plan.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 2,
+      "step" : "open:<repo>\/fixtures\/tabs\/archive\/old-plan.md",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "지난 계획",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "perform:selectTabByNumber:@1",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 1,
+      "step" : "open:<repo>\/fixtures\/tabs\/notes\/second.md",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "old-plan.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 2,
+      "step" : "perform:selectTabByNumber:@9",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "지난 계획",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 1,
+      "step" : "perform:selectTabByNumber:@2",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "old-plan.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 1,
+      "step" : "close",
+      "tabs" : [
+        "index.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "지난 계획",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 1,
+      "step" : "perform:reopenClosedTab:",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "perform:selectTabByNumber:@1",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "close",
+      "tabs" : [
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "perform:reopenClosedTab:",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "old-plan.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 2,
+      "step" : "perform:showPreviousTab:",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "지난 계획",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 3,
+      "forward" : 0,
+      "launcherVisible" : false,
+      "selected" : 0,
+      "step" : "perform:showNextTab:",
+      "tabs" : [
+        "index.md",
+        "second.md",
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    }
+  ],
+  "tableCount" : 0,
+  "tableLineBreaks" : {
+    "breaks" : 0,
+    "forcedByLongWord" : 0,
+    "insideWord" : 0,
+    "samples" : [
+
+    ]
+  },
+  "textContainerInset" : [
+    158,
+    194.5
+  ],
+  "textLength" : 2125,
+  "tokenError" : "",
+  "tokenReloads" : 0,
+  "topCharacterIndex" : 0,
+  "topHeading" : "탭 시험: 첫 문서",
+  "viewWidth" : 812,
+  "windowSubtitle" : "",
+  "windowTitle" : "index.md"
+}
