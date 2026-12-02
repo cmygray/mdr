@@ -43,6 +43,8 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate, NSTool
     private var didDisplay = false
 
     private var readerDocument: Document? { document as? Document }
+    /// 이 탭을 문서 안 링크로 연 탭입니다. 이 탭에서 더 돌아갈 곳이 없을 때 ⌘[가 그 탭으로 갑니다.
+    weak var opener: NSWindow?
 
     var isSidebarCollapsed: Bool { sidebarItem.isCollapsed }
 
@@ -77,8 +79,9 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate, NSTool
         window.toolbar = toolbar
         window.toolbarStyle = .unified
         window.titlebarAppearsTransparent = true
-        // 새 문서를 탭으로 열지 창으로 열지는 시스템 설정(문서를 열 때 탭 선호)을 따릅니다.
-        window.tabbingMode = .automatic
+        // 새 문서는 늘 지금 창의 새 탭으로 엽니다(시스템 설정과 상관없이). 자리는 `TabRouter`가 정합니다.
+        window.tabbingMode = .preferred
+        window.tabbingIdentifier = TabRouter.tabbingIdentifier
         window.delegate = self
         window.minSize = NSSize(width: 480, height: 320)
         if automation.isActive {
@@ -103,6 +106,12 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate, NSTool
         readerController.onRetry = { [weak self] in
             self?.readerDocument?.retryLoading()
         }
+        readerController.backToOpener = { [weak self] perform in
+            guard let opener = self?.opener, opener.isVisible || opener.tabGroup != nil,
+                  TabRouter.isTabWindow(opener) else { return false }
+            if perform { TabRouter.shared.select(opener) }
+            return true
+        }
         if document.source?.isRemote == true {
             // 원격 문서의 창은 다음 실행 때 되살리지 않습니다. 링크의 token이 그때까지 살아 있다는 보장이 없습니다.
             window.isRestorable = false
@@ -121,6 +130,10 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate, NSTool
     override func showWindow(_ sender: Any?) {
         if !didDisplay, let readerDocument {
             didDisplay = true
+            // 먼저 탭 자리를 잡습니다. 탭 묶음에 들어가면 창 크기가 묶음에 맞춰지므로, 그 뒤에 배치합니다.
+            if let window, let placement = TabRouter.shared.place(window, for: readerDocument.source), placement.isFromLink {
+                opener = placement.host
+            }
             _ = splitController.view
             window?.layoutIfNeeded()
             LaunchClock.mark("windowReady")
@@ -137,6 +150,10 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate, NSTool
             if readerDocument.content == nil, let state = readerDocument.feed?.state {
                 feedStateDidChange(state)
             }
+        } else if let window {
+            // 이미 열린 문서를 다시 열었습니다. 새 탭을 만들지 않고 그 탭으로 갑니다.
+            window.tabGroup?.selectedWindow = window
+            TabRouter.shared.touch(window)
         }
         super.showWindow(sender)
         window?.displayIfNeeded()
@@ -223,6 +240,22 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate, NSTool
     func windowWillClose(_ notification: Notification) {
         saveWork?.cancel()
         savePosition()
+        Launcher.shared.hostWillClose(window)
+        if let window, let source = readerDocument?.source, readerDocument?.closesSilently != true {
+            TabRouter.shared.recordClosed(source, slot: closingSlot ?? TabRouter.slot(of: window))
+        }
+    }
+
+    /// 닫기 직전의 탭 자리
+    private var closingSlot: TabRouter.TabSlot?
+
+    func windowShouldClose(_ sender: NSWindow) -> Bool {
+        closingSlot = TabRouter.slot(of: sender)
+        return true
+    }
+
+    func windowDidBecomeKey(_ notification: Notification) {
+        if let window { TabRouter.shared.touch(window) }
     }
 
     // MARK: Toolbar

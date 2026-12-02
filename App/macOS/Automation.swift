@@ -50,6 +50,11 @@ enum LaunchClock {
 /// - `-followLink "글자"`: 그 글자가 든 첫 링크를 누른 뒤 새로 열린 문서를 찍습니다.
 /// - `-openLater 파일 [-openLaterAfter 3]`: 첫 문서를 연 뒤 3초 있다가, 그 파일에 적힌 링크를 엽니다
 ///   (서버가 다시 떠서 새 링크를 받은 경우의 검증용). 새로 열린 문서를 찍습니다.
+/// - `-steps "단계;단계;…" [-stepDelay 0.5]`: 첫 문서가 뜬 뒤 단계를 차례로 하고, 단계마다 탭·런처 상태를
+///   측정값의 `steps`에 남깁니다(탭과 런처 검증용). 끝나면 그때 보고 있는 탭을 찍습니다. 단계는 다음과 같습니다.
+///   `open:파일`(열기와 같은 경로), `url:mdr://…`, `perform:동작:`(메뉴, tag가 있으면 `perform:동작:@3`),
+///   `type:글자`(런처 입력), `key:up|down|return|escape`(런처), `click:글자`(그 글자가 든 첫 링크),
+///   `close`(⌘W), `scrollTo:제목`, `wait:초`, `snap:파일.png`(런처가 떠 있으면 `파일-launcher.png`도)
 final class Automation {
     static let shared = Automation()
 
@@ -94,6 +99,11 @@ final class Automation {
     private var followLinkOpened = false
     private var didFinish = false
     private var rejectedLinkReason: String?
+    /// 탭과 런처 검증 단계
+    private(set) var steps: [String] = []
+    private var stepDelay: TimeInterval = 0.5
+    private var didStartSteps = false
+    private var stepLog: [[String: Any]] = []
 
     var isActive: Bool {
         snapshotURL != nil || metricsURL != nil || exitWhenDone
@@ -138,6 +148,8 @@ final class Automation {
             case "-openLater": openLaterFile = fileURL(value)
             case "-openLaterAfter": openLaterDelay = Double(value) ?? openLaterDelay
             case "-followLink": followLink = value
+            case "-steps": steps = value.split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+            case "-stepDelay": stepDelay = Double(value) ?? stepDelay
             default: break
             }
         }
@@ -167,6 +179,14 @@ final class Automation {
 
     func documentDidDisplay(_ controller: ReaderWindowController) {
         guard isActive else { return }
+        if !steps.isEmpty {
+            // 단계 실행 중에 새로 뜨는 문서(새 탭)는 단계가 기다렸다가 상태로 기록합니다.
+            guard !didStartSteps else { return }
+            didStartSteps = true
+            stepLog.append(Self.stepState("시작"))
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [self] in runStep(0) }
+            return
+        }
         let reader = controller.readerController
         if let followLink, !didFollowLink {
             // 링크를 누릅니다. 새 문서가 열리면 그 문서가 표시될 때 이어서 진행하고,
@@ -231,6 +251,111 @@ final class Automation {
         }
     }
 
+    // MARK: Steps
+
+    private func runStep(_ index: Int) {
+        guard index < steps.count else {
+            guard let reader = TabRouter.shared.currentReader ?? Self.anyReader() else { exit(1) }
+            finish(reader)
+            return
+        }
+        let step = steps[index]
+        let name = step.prefix(while: { $0 != ":" })
+        let argument = name.count < step.count ? String(step.dropFirst(name.count + 1)) : ""
+        var delay = stepDelay
+        let router = TabRouter.shared
+        switch name {
+        case "open":
+            DocumentOpener.open(.file(URL(fileURLWithPath: (argument as NSString).expandingTildeInPath).standardizedFileURL))
+        case "url":
+            if let link = URL(string: argument) { DocumentOpener.open(link: link) }
+        case "perform":
+            let parts = argument.split(separator: "@", maxSplits: 1)
+            let tag = parts.count > 1 ? Int(parts[1]) : nil
+            Self.performMenuItem(action: NSSelectorFromString(String(parts.first ?? "")), tag: tag, in: router.currentWindow)
+        case "type":
+            Launcher.shared.setQuery(argument)
+        case "key":
+            switch argument {
+            case "up": Launcher.shared.moveSelection(by: -1)
+            case "down": Launcher.shared.moveSelection(by: 1)
+            case "return": Launcher.shared.activateSelection()
+            case "escape": Launcher.shared.dismiss()
+            default: NSLog("mdr: 모르는 키 %@", argument)
+            }
+        case "click":
+            if router.currentReader?.readerController.clickFirstLink(containing: argument) != true {
+                NSLog("mdr: \"%@\"가 든 링크가 없습니다", argument)
+            }
+        case "close":
+            router.currentWindow?.performClose(nil)
+        case "scrollTo":
+            if let reader = router.currentReader?.readerController,
+               let item = reader.rendered?.outline.first(where: { $0.title.hasPrefix(argument) }) {
+                reader.scroll(toCharacterIndex: item.location)
+            }
+        case "wait":
+            delay = Double(argument) ?? delay
+        case "snap":
+            let url = URL(fileURLWithPath: (argument as NSString).expandingTildeInPath)
+            if let window = router.currentWindow { snapshot(window, to: url) }
+            if Launcher.shared.isVisible, let panel = NSApp.windows.first(where: { $0 is LauncherPanel }) {
+                snapshot(panel, to: url.deletingPathExtension().appendingPathExtension("launcher.png"))
+            }
+            delay = 0.1
+        default:
+            NSLog("mdr: 모르는 단계 %@", step)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [self] in
+            stepLog.append(Self.stepState(step))
+            runStep(index + 1)
+        }
+    }
+
+    private static func anyReader() -> ReaderWindowController? {
+        NSDocumentController.shared.documents.lazy.compactMap { $0.windowControllers.first as? ReaderWindowController }.first
+    }
+
+    /// 지금 탭 묶음, 런처, 보고 있는 문서의 상태입니다.
+    private static func stepState(_ step: String) -> [String: Any] {
+        let router = TabRouter.shared
+        let current = router.currentWindow
+        let group = current?.tabGroup?.windows ?? (current.map { [$0] } ?? [])
+        // 화면에 있는 탭 묶음(창)의 수. 골라져 있지 않은 탭도 묶음에 속해 있으면 셉니다.
+        let tabWindows = NSApp.windows.filter { TabRouter.isTabWindow($0) && ($0.isVisible || $0.tabGroup?.selectedWindow?.isVisible == true) }
+        let groups = Set(tabWindows.map { $0.tabGroup.map(ObjectIdentifier.init) ?? ObjectIdentifier($0) })
+        var state: [String: Any] = [
+            "step": step,
+            "tabs": group.map(\.title),
+            "selected": current.flatMap { group.firstIndex(of: $0) } ?? -1,
+            "windowGroups": groups.count,
+            "documentCount": NSDocumentController.shared.documents.count,
+            "current": current?.title ?? "",
+        ]
+        if let reader = router.currentReader?.readerController {
+            let top = reader.currentAnchor()?.index ?? -1
+            state["topHeading"] = reader.rendered?.outline.last(where: { $0.location <= top + 1 })?.title ?? ""
+            state["topCharacterIndex"] = top
+            state["back"] = reader.historyDepth.back
+            state["forward"] = reader.historyDepth.forward
+            if case .failed(let title, _, _) = reader.status { state["statusTitle"] = title }
+        }
+        let launcher = Launcher.shared
+        state["launcherVisible"] = launcher.isVisible
+        if launcher.isVisible {
+            state["launcherQuery"] = launcher.query
+            state["launcherSelected"] = launcher.selectedRow
+            state["launcherRows"] = launcher.rows.prefix(15).map { ["title": $0.title, "detail": $0.detail, "tag": $0.tag] }
+            state["launcherRowCount"] = launcher.rows.count
+            state["launcherFooter"] = launcher.footerText
+            state["launcherShowMs"] = launcher.lastShowMs
+            state["launcherRefreshMs"] = launcher.lastRefreshMs
+            state["launcherCandidates"] = launcher.candidateCount
+            state["launcherScan"] = launcher.scanSummary
+        }
+        return state
+    }
+
     private func finish(_ controller: ReaderWindowController) {
         guard !didFinish else { return }
         didFinish = true
@@ -259,6 +384,14 @@ final class Automation {
             metrics["sidebarCollapsed"] = controller.isSidebarCollapsed
             metrics.merge(Self.sourceMetrics(controller)) { _, new in new }
             if followLink != nil { metrics["followLinkOpened"] = followLinkOpened }
+            if !steps.isEmpty {
+                metrics["steps"] = stepLog
+                // ⇧⌘T를 쓰는 메뉴 항목(AppKit이 넣는 "탭 막대 보기"와 겹치지 않는지)
+                func items(_ menu: NSMenu) -> [NSMenuItem] { menu.items.flatMap { [$0] + ($0.submenu.map(items) ?? []) } }
+                metrics["shiftCommandT"] = (NSApp.mainMenu.map(items) ?? [])
+                    .filter { $0.keyEquivalent.lowercased() == "t" && $0.keyEquivalentModifierMask.contains([.command, .shift]) }
+                    .map(\.title)
+            }
             metrics["statusHistory"] = statusHistory
             metrics["contextMenuActions"] = controller.readerController.contextMenuActionsAtFirstLink()
             if let outlineRow { metrics["outlineRowTitle"] = controller.outlineController.title(atRow: outlineRow) ?? "" }
@@ -323,10 +456,10 @@ final class Automation {
     /// 주 메뉴에서 그 동작을 가진 항목을 찾아, 사용자가 고른 것처럼 실행합니다.
     /// 대상이 정해지지 않은 항목은 그 창의 응답 경로(first responder부터)로 보냅니다. 자동화 실행은
     /// 앱이 활성 상태가 아닐 수 있어서, 활성 창에 기대지 않고 창을 직접 지정합니다.
-    private static func performMenuItem(action: Selector, in window: NSWindow?) {
+    private static func performMenuItem(action: Selector, tag: Int? = nil, in window: NSWindow?) {
         func find(in menu: NSMenu) -> NSMenuItem? {
             for item in menu.items {
-                if item.action == action { return item }
+                if item.action == action, tag == nil || item.tag == tag { return item }
                 if let found = item.submenu.flatMap(find(in:)) { return found }
             }
             return nil

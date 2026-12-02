@@ -32,6 +32,9 @@ final class Document: NSDocument {
 
     var source: DocumentSource? { feed?.source }
 
+    /// 사용자가 닫은 것이 아니라 앱이 정리하며 닫는 문서입니다. 닫은 탭 기록(⌘⇧T)에 남기지 않습니다.
+    var closesSilently = false
+
     override class var autosavesInPlace: Bool { false }
 
     override class func canConcurrentlyReadDocuments(ofType typeName: String) -> Bool { true }
@@ -43,6 +46,9 @@ final class Document: NSDocument {
     }
 
     override func read(from url: URL, ofType typeName: String) throws {
+        if Automation.shared.isActive {
+            DispatchQueue.main.async { DocumentOpener.openedThisRun.insert(TabRouter.key(for: .file(url))) }
+        }
         let feed = FileDocumentFeed(url: url)
         let snapshot = try feed.read()
         LaunchClock.mark("read")
@@ -175,13 +181,27 @@ enum DocumentOpener {
     })
 
     private static var isShowingRejection = false
+    /// 이번 실행에서 연 로컬 문서(자동화 실행의 런처는 사용자의 실제 최근 목록 대신 이것만 "최근"으로 씁니다)
+    static var openedThisRun: Set<String> = []
 
-    static func open(_ source: DocumentSource) {
+    /// 문서를 엽니다. 이미 열려 있으면 그 탭으로 가고, 아니면 `placement` 자리(없으면 지금 탭 오른쪽)에 새 탭으로 엽니다.
+    static func open(_ source: DocumentSource, at placement: TabRouter.Placement? = nil) {
+        if let placement { TabRouter.shared.expect(source, at: placement) }
         switch source {
         case .file(let url):
-            NSDocumentController.shared.openDocument(withContentsOf: url, display: true) { _, _, _ in }
+            NSDocumentController.shared.openDocument(withContentsOf: url, display: true) { document, _, _ in
+                // 이미 열려 있던 문서였거나 열지 못했으면 정해 둔 자리가 쓰이지 않고 남습니다.
+                TabRouter.shared.forget(source)
+                if let blank = placement?.replaces {
+                    let origin = blank.origin?.window
+                    blank.close()
+                    if document == nil, let origin { TabRouter.shared.select(origin) }
+                }
+            }
         case .remote(let location):
             openRemote(location)
+            TabRouter.shared.forget(source)
+            placement?.replaces?.close()
         }
     }
 
@@ -222,13 +242,14 @@ enum DocumentOpener {
         for other in NSDocumentController.shared.documents.compactMap({ $0 as? Document }) where other !== document {
             guard case .remote(let old) = other.source, old != location, other.positionKey == key,
                   case .stale = other.feed?.state else { continue }
+            other.closesSilently = true
             other.close()
         }
     }
 
     private static func openRemote(_ location: RemoteLocation) {
         let documents = NSDocumentController.shared.documents.compactMap { $0 as? Document }
-        // 이미 열려 있으면 그 창을 앞으로 가져옵니다. 받지 못하고 있었다면 다시 시도합니다.
+        // 이미 열려 있으면 그 탭으로 갑니다. 받지 못하고 있었다면 다시 시도합니다.
         if let existing = documents.first(where: { $0.source == .remote(location) }) {
             if existing.feed?.state != .live { existing.retryLoading() }
             existing.showWindows()
@@ -240,6 +261,7 @@ enum DocumentOpener {
         for other in documents {
             guard case .remote(let old) = other.source, old.host == location.host, old.path == location.path,
                   !old.sharesRoot(with: location), case .failed = other.feed?.state else { continue }
+            other.closesSilently = true
             other.close()
         }
         let document = Document(remote: location, client: client)

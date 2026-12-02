@@ -195,16 +195,25 @@ final class ReaderViewController: NSViewController, NSTextViewDelegate {
     private var renderedScheme: ColorScheme?
     /// 직전에 본 스크롤 위치(점프 감지용)
     private var observedScrollY: CGFloat = 0
-    /// 문서 안 링크(목차가 아닌 본문의 `#제목`, 각주)로 이동하기 전의 자리들
-    private var backStack: [BackEntry] = []
+    /// 문서 안 링크(목차가 아닌 본문의 `#제목`, 각주)로 한 이동들. ⌘[가 되돌리고, 되돌린 것은 ⌘]가 다시 합니다.
+    private var backStack: [Jump] = []
+    private var forwardStack: [Jump] = []
+    /// 이 탭에서 더 돌아갈 곳이 없을 때 이 탭을 연 탭으로 갑니다. 인자가 false이면 갈 수 있는지만 봅니다.
+    var backToOpener: ((_ perform: Bool) -> Bool)?
     /// 지금 밝히고 있는 줄의 띠
     private weak var lineFlash: NSView?
 
-    /// 돌아갈 자리와, 돌아갔을 때 눈길을 줄 글자 범위(누른 링크)
-    private struct BackEntry {
+    /// 문서 안 링크로 한 이동 하나입니다.
+    private struct Jump {
+        /// 떠난 자리와, 돌아왔을 때 눈길을 줄 글자 범위(누른 링크)
         var anchor: ReadingAnchor
         var origin: NSRange?
+        /// 도착한 곳(가운데에 두고 밝힌 글자 위치)
+        var destination: Int
     }
+
+    /// 돌아갈 수 있는 이동과 앞으로 갈 수 있는 이동의 수(자동화 검증용)
+    var historyDepth: (back: Int, forward: Int) { (backStack.count, forwardStack.count) }
 
     // MARK: View
 
@@ -412,6 +421,7 @@ final class ReaderViewController: NSViewController, NSTextViewDelegate {
             textView.textContentStorage?.textStorage?.setAttributedString(text)
         }
         backStack.removeAll()
+        forwardStack.removeAll()
         updateInsets()
 
         errorLabel.stringValue = store.lastError.map { "  \($0)" } ?? ""
@@ -600,9 +610,13 @@ final class ReaderViewController: NSViewController, NSTextViewDelegate {
         scroll(to: ReadingAnchor(index: index, delta: 0), alignToFirstLine: true)
     }
 
-    /// 문서 안 링크로 이동하기 전 자리로 돌아갑니다(⌘[).
+    /// 문서 안 링크로 이동하기 전 자리로 돌아갑니다(⌘[). 이 탭에서 더 돌아갈 곳이 없으면 이 탭을 연 탭으로 갑니다.
     @objc func goBack(_ sender: Any?) {
-        guard let entry = backStack.popLast() else { NSSound.beep(); return }
+        guard let entry = backStack.popLast() else {
+            if backToOpener?(true) != true { NSSound.beep() }
+            return
+        }
+        forwardStack.append(entry)
         if let origin = entry.origin {
             // 눌렀던 링크의 줄을 화면 가운데로 가져옵니다. 떠날 때의 화면을 그대로 되살리면 그 줄이 어디 있는지 다시 찾아야 합니다.
             center(on: origin.location)
@@ -610,6 +624,14 @@ final class ReaderViewController: NSViewController, NSTextViewDelegate {
         } else {
             scroll(to: entry.anchor)
         }
+    }
+
+    /// 돌아가기로 되돌린 이동을 다시 합니다(⌘]).
+    @objc func goForward(_ sender: Any?) {
+        guard let entry = forwardStack.popLast() else { NSSound.beep(); return }
+        backStack.append(entry)
+        center(on: entry.destination)
+        flashLine(at: entry.destination)
     }
 
     // MARK: Jump highlight
@@ -710,7 +732,8 @@ final class ReaderViewController: NSViewController, NSTextViewDelegate {
     }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-        if menuItem.action == #selector(goBack(_:)) { return !backStack.isEmpty }
+        if menuItem.action == #selector(goBack(_:)) { return !backStack.isEmpty || backToOpener?(false) == true }
+        if menuItem.action == #selector(goForward(_:)) { return !forwardStack.isEmpty }
         return true
     }
 
@@ -788,20 +811,24 @@ final class ReaderViewController: NSViewController, NSTextViewDelegate {
         switch LinkPolicy.action(for: url, in: document?.source) {
         case .anchor(let name):
             if let index = rendered?.anchors[name] {
-                // 떠나는 자리와 누른 링크를 기억해 두고, ⌘[로 돌아올 수 있게 합니다.
-                if let here = currentAnchor() {
-                    backStack.append(BackEntry(anchor: here, origin: linkRange(at: charIndex)))
-                }
-                if backStack.count > 50 { backStack.removeFirst() }
                 // 도착한 줄을 화면 가운데에 두고 그 줄을 잠깐 밝혀, 시선이 따라갈 곳을 정해 줍니다.
                 let target = targetRange(forAnchor: name, at: index)?.location ?? index
+                // 떠나는 자리와 누른 링크를 기억해 두고, ⌘[로 돌아올 수 있게 합니다. 새로 이동하면 ⌘]로 갈 곳은 사라집니다.
+                if let here = currentAnchor() {
+                    backStack.append(Jump(anchor: here, origin: linkRange(at: charIndex), destination: target))
+                    forwardStack.removeAll()
+                }
+                if backStack.count > 50 { backStack.removeFirst() }
                 center(on: target)
                 flashLine(at: target)
             }
         case .openExternally(let target):
             NSWorkspace.shared.open(target)
         case .openDocument(let source):
-            DocumentOpener.open(source)
+            // 다른 문서는 늘 이 탭 오른쪽의 새 탭으로 엽니다(이미 열려 있으면 그 탭으로 갑니다).
+            var placement = TabRouter.Placement(host: view.window)
+            placement.isFromLink = true
+            DocumentOpener.open(source, at: placement)
         case .reveal(let file):
             if FileManager.default.fileExists(atPath: file.path) {
                 NSWorkspace.shared.activateFileViewerSelecting([file])

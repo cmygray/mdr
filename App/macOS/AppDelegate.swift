@@ -13,6 +13,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         StyleStore.shared.start()
         LaunchClock.mark("tokensLoaded")
         NSApp.mainMenu = makeMenu()
+        NotificationCenter.default.addObserver(self, selector: #selector(menuDidAddItem(_:)),
+                                               name: NSMenu.didAddItemNotification, object: nil)
         // `mdr://` 링크는 Apple Event로 들어옵니다. 파일 열기는 지금처럼 NSDocumentController가 맡습니다.
         NSAppleEventManager.shared().setEventHandler(
             self, andSelector: #selector(handleGetURL(_:withReplyEvent:)),
@@ -46,6 +48,54 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
         true
+    }
+
+    // MARK: Tabs and launcher
+
+    /// 새 탭을 열고 런처를 띄웁니다(⌘T). 탭 막대의 + 단추도 여기로 옵니다.
+    @objc func newTab(_ sender: Any?) {
+        TabRouter.shared.openBlankTab()
+    }
+
+    /// 탭 막대의 + 단추가 부르는 동작입니다. 이 동작을 받는 곳이 있어야 + 단추가 보입니다.
+    @objc func newWindowForTab(_ sender: Any?) {
+        newTab(sender)
+    }
+
+    /// 런처를 띄웁니다(⌘⇧P). 이미 떠 있으면 입력창으로 돌아갑니다.
+    @objc func showLauncher(_ sender: Any?) {
+        if Launcher.shared.isVisible { Launcher.shared.focus(); return }
+        let current = TabRouter.shared.currentWindow
+        let context = (current?.windowController as? ReaderWindowController)
+            ?? (current?.windowController as? BlankTabWindowController)?.origin
+        Launcher.shared.show(host: current, context: context)
+    }
+
+    @objc func reopenClosedTab(_ sender: Any?) {
+        TabRouter.shared.reopenClosedTab()
+    }
+
+    /// ⌘1~⌘8은 그 번호의 탭, ⌘9는 마지막 탭입니다(메뉴 항목의 tag가 번호).
+    @objc func selectTabByNumber(_ sender: NSMenuItem) {
+        TabRouter.shared.selectTab(number: sender.tag)
+    }
+
+    @objc func showNextTab(_ sender: Any?) {
+        TabRouter.shared.selectAdjacentTab(1)
+    }
+
+    @objc func showPreviousTab(_ sender: Any?) {
+        TabRouter.shared.selectAdjacentTab(-1)
+    }
+
+    /// AppKit이 윈도우 메뉴에 넣는 "탭 막대 보기"의 단축키(⇧⌘T)를 뗍니다. 그 단축키는 "닫은 탭 다시 열기"가 씁니다.
+    @objc private func menuDidAddItem(_ notification: Notification) {
+        guard let menu = notification.object as? NSMenu,
+              let index = notification.userInfo?["NSMenuItemIndex"] as? Int,
+              let item = menu.items[safe: index],
+              item.action == NSSelectorFromString("toggleTabBar:"),
+              item.keyEquivalent.lowercased() == "t" else { return }
+        item.keyEquivalent = ""
     }
 
     // MARK: Actions
@@ -120,6 +170,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if menuItem.action == #selector(reopenClosedTab(_:)) { return TabRouter.shared.canReopenClosedTab }
+        if menuItem.action == #selector(selectTabByNumber(_:)) {
+            guard let current = TabRouter.shared.currentWindow else { return false }
+            let count = current.tabGroup?.windows.count ?? 1
+            return menuItem.tag >= 9 || menuItem.tag <= count
+        }
         if menuItem.action == #selector(chooseAppearance(_:)) {
             let current = StyleStore.shared.settings.appearance.rawValue
             menuItem.state = (menuItem.representedObject as? String) == current ? .on : .off
@@ -160,12 +216,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
 
         submenu("파일") { menu in
+            add(menu, "새 탭", #selector(newTab(_:)), "t", target: self)
             add(menu, "열기…", #selector(NSDocumentController.openDocument(_:)), "o")
+            add(menu, "빠르게 열기…", #selector(showLauncher(_:)), "p", [.command, .shift], target: self)
             let recent = add(menu, "최근 사용 열기", nil)
             let recentMenu = NSMenu(title: "최근 사용 열기")
             recentMenu.perform(NSSelectorFromString("_setMenuName:"), with: "NSRecentDocumentsMenu")
             add(recentMenu, "메뉴 지우기", #selector(NSDocumentController.clearRecentDocuments(_:)))
             recent.submenu = recentMenu
+            add(menu, "닫은 탭 다시 열기", #selector(reopenClosedTab(_:)), "t", [.command, .shift], target: self)
             menu.addItem(.separator())
             add(menu, "닫기", #selector(NSWindow.performClose(_:)), "w")
         }
@@ -185,6 +244,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         submenu("보기") { menu in
             add(menu, "사이드바 보기/가리기", #selector(NSSplitViewController.toggleSidebar(_:)), "s", [.command, .control])
             add(menu, "돌아가기", #selector(ReaderViewController.goBack(_:)), "[")
+            add(menu, "앞으로 가기", #selector(ReaderViewController.goForward(_:)), "]")
             menu.addItem(.separator())
             add(menu, "글자 크게", #selector(zoomIn(_:)), "+", target: self)
             add(menu, "글자 작게", #selector(zoomOut(_:)), "-", target: self)
@@ -210,6 +270,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         submenu("윈도우") { menu in
             add(menu, "최소화", #selector(NSWindow.performMiniaturize(_:)), "m")
             add(menu, "확대/축소", #selector(NSWindow.performZoom(_:)))
+            menu.addItem(.separator())
+            add(menu, "다음 탭", #selector(showNextTab(_:)), "\t", .control, target: self)
+            add(menu, "이전 탭", #selector(showPreviousTab(_:)), "\t", [.control, .shift], target: self)
+            let tabs = add(menu, "탭으로 이동", nil)
+            let tabsMenu = NSMenu(title: "탭으로 이동")
+            for number in 1...8 {
+                add(tabsMenu, "\(number)번째 탭", #selector(selectTabByNumber(_:)), "\(number)", target: self).tag = number
+            }
+            add(tabsMenu, "마지막 탭", #selector(selectTabByNumber(_:)), "9", target: self).tag = 9
+            tabs.submenu = tabsMenu
             menu.addItem(.separator())
             add(menu, "모두 앞으로 가져오기", #selector(NSApplication.arrangeInFront(_:)))
             NSApp.windowsMenu = menu
