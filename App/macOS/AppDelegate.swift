@@ -225,6 +225,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             add(recentMenu, "메뉴 지우기", #selector(NSDocumentController.clearRecentDocuments(_:)))
             recent.submenu = recentMenu
             add(menu, "닫은 탭 다시 열기", #selector(reopenClosedTab(_:)), "t", [.command, .shift], target: self)
+            add(menu, "파일 복사", #selector(ReaderWindowController.copyDocumentFile(_:)), "c", [.command, .shift])
             menu.addItem(.separator())
             add(menu, "닫기", #selector(NSWindow.performClose(_:)), "w")
         }

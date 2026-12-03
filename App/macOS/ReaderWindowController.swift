@@ -268,3 +268,26 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate, NSTool
         toolbarDefaultItemIdentifiers(toolbar)
     }
 }
+
+// MARK: - 파일 복사
+
+extension ReaderWindowController: NSMenuItemValidation {
+    /// 문서 파일을 Finder에서 복사한 것과 같은 모양으로 클립보드에 올립니다(파일 › 파일 복사, ⇧⌘C).
+    /// 다른 앱(메신저, 메일, Finder)에 붙여 넣으면 첨부 파일로 들어갑니다. 원격 문서는 이 Mac에 파일이 없어 꺼 둡니다.
+    @objc func copyDocumentFile(_ sender: Any?) {
+        guard let url = readerDocument?.fileURL, url.isFileURL else { NSSound.beep(); return }
+        // 자동화(검증) 실행에서는 사용자의 클립보드를 건드리지 않도록 이름 붙인 클립보드에 씁니다.
+        let pasteboard = Automation.shared.isActive ? NSPasteboard(name: NSPasteboard.Name("kim.two.mdr.verify")) : NSPasteboard.general
+        pasteboard.clearContents()
+        // 파일 주소와 함께 파일 이름 글자도 올립니다. 글자 입력칸에 붙여 넣으면 이름이 들어갑니다(Finder와 같음).
+        pasteboard.writeObjects([url as NSURL, url.lastPathComponent as NSString])
+    }
+
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if menuItem.action == #selector(copyDocumentFile(_:)) {
+            return readerDocument?.fileURL?.isFileURL == true
+        }
+        return true
+    }
+}
+

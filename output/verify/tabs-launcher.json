@@ -51,7 +51,7 @@
   "feedState" : "live",
   "fontScale" : 1,
   "footnoteCount" : 0,
-  "fullLayoutMs" : 0.10000000000000001,
+  "fullLayoutMs" : 0,
   "headings" : [
     {
       "gapAbove" : -1,
@@ -71,21 +71,21 @@
 
   ],
   "launchMs" : {
-    "appInit" : 36.700000000000003,
-    "didFinishLaunching" : 194.09999999999999,
-    "displayed" : 145.69999999999999,
-    "fontsRegistered" : 40.5,
-    "main" : 5.7999999999999998,
-    "parsed" : 72.900000000000006,
-    "read" : 71.599999999999994,
-    "rendered" : 145.19999999999999,
-    "renderStart" : 134.40000000000001,
-    "tokensLoaded" : 41.299999999999997,
-    "willFinishLaunching" : 46.899999999999999,
-    "windowInitEnd" : 128.90000000000001,
-    "windowInitStart" : 90.200000000000003,
-    "windowReady" : 134.40000000000001,
-    "windowShown" : 186.90000000000001
+    "appInit" : 28.800000000000001,
+    "didFinishLaunching" : 185.59999999999999,
+    "displayed" : 131.69999999999999,
+    "fontsRegistered" : 32.5,
+    "main" : 6.4000000000000004,
+    "parsed" : 62,
+    "read" : 60.700000000000003,
+    "rendered" : 131.09999999999999,
+    "renderStart" : 120.3,
+    "tokensLoaded" : 33.299999999999997,
+    "willFinishLaunching" : 36.200000000000003,
+    "windowInitEnd" : 115.2,
+    "windowInitStart" : 78.599999999999994,
+    "windowReady" : 120.2,
+    "windowShown" : 178.59999999999999
   },
   "measure" : 496,
   "measuredBodyLineHeights" : [
@@ -147,12 +147,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 50.799999999999997,
+      "launcherShowMs" : 52.700000000000003,
       "launcherVisible" : true,
       "selected" : 0,
       "step" : "perform:showLauncher:",
@@ -186,12 +186,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 50.799999999999997,
+      "launcherShowMs" : 52.700000000000003,
       "launcherVisible" : true,
       "selected" : 0,
       "step" : "wait:1",
@@ -225,12 +225,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 50.799999999999997,
+      "launcherShowMs" : 52.700000000000003,
       "launcherVisible" : true,
       "selected" : 0,
       "step" : "snap:<repo>\/output\/verify\/launcher-empty.png",
@@ -249,7 +249,7 @@
       "launcherCandidates" : 5,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "READ",
-      "launcherRefreshMs" : 5.7000000000000002,
+      "launcherRefreshMs" : 5.5,
       "launcherRowCount" : 5,
       "launcherRows" : [
         {
@@ -279,12 +279,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 50.799999999999997,
+      "launcherShowMs" : 52.700000000000003,
       "launcherVisible" : true,
       "selected" : 0,
       "step" : "type:READ",
@@ -303,7 +303,7 @@
       "launcherCandidates" : 5,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "READ",
-      "launcherRefreshMs" : 5.7000000000000002,
+      "launcherRefreshMs" : 5.5,
       "launcherRowCount" : 5,
       "launcherRows" : [
         {
@@ -333,12 +333,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 50.799999999999997,
+      "launcherShowMs" : 52.700000000000003,
       "launcherVisible" : true,
       "selected" : 0,
       "step" : "snap:<repo>\/output\/verify\/launcher-readme.png",
@@ -357,7 +357,7 @@
       "launcherCandidates" : 5,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "sec",
-      "launcherRefreshMs" : 4.5,
+      "launcherRefreshMs" : 14.9,
       "launcherRowCount" : 2,
       "launcherRows" : [
         {
@@ -372,12 +372,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 50.799999999999997,
+      "launcherShowMs" : 52.700000000000003,
       "launcherVisible" : true,
       "selected" : 0,
       "step" : "type:sec",
@@ -428,7 +428,7 @@
       "launcherCandidates" : 5,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "",
-      "launcherRefreshMs" : 6.2000000000000002,
+      "launcherRefreshMs" : 4.5999999999999996,
       "launcherRowCount" : 3,
       "launcherRows" : [
         {
@@ -448,12 +448,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 30.699999999999999,
+      "launcherShowMs" : 37.5,
       "launcherVisible" : true,
       "selected" : 0,
       "step" : "perform:showLauncher:",
@@ -473,7 +473,7 @@
       "launcherCandidates" : 5,
       "launcherFooter" : "지금 문서의 제목 1개  ·  ↩ 그 제목으로 이동  ·  esc 닫기",
       "launcherQuery" : "#다섯",
-      "launcherRefreshMs" : 20.199999999999999,
+      "launcherRefreshMs" : 19.300000000000001,
       "launcherRowCount" : 1,
       "launcherRows" : [
         {
@@ -483,12 +483,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 30.699999999999999,
+      "launcherShowMs" : 37.5,
       "launcherVisible" : true,
       "selected" : 0,
       "step" : "type:#다섯",
@@ -522,7 +522,7 @@
       "launcherCandidates" : 5,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "",
-      "launcherRefreshMs" : 5.5,
+      "launcherRefreshMs" : 4.0999999999999996,
       "launcherRowCount" : 3,
       "launcherRows" : [
         {
@@ -542,12 +542,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 14.199999999999999,
+      "launcherShowMs" : 13.5,
       "launcherVisible" : true,
       "selected" : 1,
       "step" : "perform:newTab:",
@@ -564,7 +564,7 @@
       "launcherCandidates" : 5,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "",
-      "launcherRefreshMs" : 5.5,
+      "launcherRefreshMs" : 4.0999999999999996,
       "launcherRowCount" : 3,
       "launcherRows" : [
         {
@@ -584,12 +584,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 14.199999999999999,
+      "launcherShowMs" : 13.5,
       "launcherVisible" : true,
       "selected" : 1,
       "step" : "snap:<repo>\/output\/verify\/launcher-new-tab.png",
@@ -622,7 +622,7 @@
       "launcherCandidates" : 5,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "",
-      "launcherRefreshMs" : 0.80000000000000004,
+      "launcherRefreshMs" : 0.59999999999999998,
       "launcherRowCount" : 3,
       "launcherRows" : [
         {
@@ -642,12 +642,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 15.5,
+      "launcherShowMs" : 12.800000000000001,
       "launcherVisible" : true,
       "selected" : 1,
       "step" : "perform:newTab:",
@@ -664,7 +664,7 @@
       "launcherCandidates" : 5,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs 아래 5개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "old",
-      "launcherRefreshMs" : 13.300000000000001,
+      "launcherRefreshMs" : 10.699999999999999,
       "launcherRowCount" : 2,
       "launcherRows" : [
         {
@@ -679,12 +679,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.5,
+        "elapsedMs" : 0.59999999999999998,
         "files" : 5,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 15.5,
+      "launcherShowMs" : 12.800000000000001,
       "launcherVisible" : true,
       "selected" : 1,
       "step" : "type:old",
@@ -720,7 +720,7 @@
       "launcherCandidates" : 4,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/archive 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "",
-      "launcherRefreshMs" : 0.90000000000000002,
+      "launcherRefreshMs" : 1,
       "launcherRowCount" : 4,
       "launcherRows" : [
         {
@@ -745,12 +745,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.29999999999999999,
+        "elapsedMs" : 0.20000000000000001,
         "files" : 2,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 41.899999999999999,
+      "launcherShowMs" : 34.5,
       "launcherVisible" : true,
       "selected" : 1,
       "step" : "perform:showLauncher:",
@@ -771,7 +771,7 @@
       "launcherCandidates" : 4,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/archive 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "sec",
-      "launcherRefreshMs" : 6.0999999999999996,
+      "launcherRefreshMs" : 15,
       "launcherRowCount" : 3,
       "launcherRows" : [
         {
@@ -791,12 +791,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.29999999999999999,
+        "elapsedMs" : 0.20000000000000001,
         "files" : 2,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 41.899999999999999,
+      "launcherShowMs" : 34.5,
       "launcherVisible" : true,
       "selected" : 1,
       "step" : "type:sec",
@@ -834,7 +834,7 @@
       "launcherCandidates" : 4,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/notes 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "",
-      "launcherRefreshMs" : 1.1000000000000001,
+      "launcherRefreshMs" : 1,
       "launcherRowCount" : 4,
       "launcherRows" : [
         {
@@ -859,12 +859,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.20000000000000001,
+        "elapsedMs" : 0.40000000000000002,
         "files" : 2,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 18,
+      "launcherShowMs" : 38.899999999999999,
       "launcherVisible" : true,
       "selected" : 2,
       "step" : "perform:showLauncher:",
@@ -885,7 +885,7 @@
       "launcherCandidates" : 4,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/notes 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "",
-      "launcherRefreshMs" : 1.1000000000000001,
+      "launcherRefreshMs" : 1,
       "launcherRowCount" : 4,
       "launcherRows" : [
         {
@@ -910,12 +910,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.20000000000000001,
+        "elapsedMs" : 0.40000000000000002,
         "files" : 2,
         "truncated" : false
       },
       "launcherSelected" : 3,
-      "launcherShowMs" : 18,
+      "launcherShowMs" : 38.899999999999999,
       "launcherVisible" : true,
       "selected" : 2,
       "step" : "key:up",
@@ -936,7 +936,7 @@
       "launcherCandidates" : 4,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/notes 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "",
-      "launcherRefreshMs" : 1.1000000000000001,
+      "launcherRefreshMs" : 1,
       "launcherRowCount" : 4,
       "launcherRows" : [
         {
@@ -961,12 +961,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.20000000000000001,
+        "elapsedMs" : 0.40000000000000002,
         "files" : 2,
         "truncated" : false
       },
       "launcherSelected" : 0,
-      "launcherShowMs" : 18,
+      "launcherShowMs" : 38.899999999999999,
       "launcherVisible" : true,
       "selected" : 2,
       "step" : "key:down",
@@ -987,7 +987,7 @@
       "launcherCandidates" : 4,
       "launcherFooter" : "~\/src\/mdr\/fixtures\/tabs\/notes 아래 2개  ·  ↑↓ 고르기  ·  ↩ 열기  ·  esc 닫기",
       "launcherQuery" : "",
-      "launcherRefreshMs" : 1.1000000000000001,
+      "launcherRefreshMs" : 1,
       "launcherRowCount" : 4,
       "launcherRows" : [
         {
@@ -1012,12 +1012,12 @@
         }
       ],
       "launcherScan" : {
-        "elapsedMs" : 0.20000000000000001,
+        "elapsedMs" : 0.40000000000000002,
         "files" : 2,
         "truncated" : false
       },
       "launcherSelected" : 1,
-      "launcherShowMs" : 18,
+      "launcherShowMs" : 38.899999999999999,
       "launcherVisible" : true,
       "selected" : 2,
       "step" : "key:down",
