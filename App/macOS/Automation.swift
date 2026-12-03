@@ -54,7 +54,12 @@ enum LaunchClock {
 ///   측정값의 `steps`에 남깁니다(탭과 런처 검증용). 끝나면 그때 보고 있는 탭을 찍습니다. 단계는 다음과 같습니다.
 ///   `open:파일`(열기와 같은 경로), `url:mdr://…`, `perform:동작:`(메뉴, tag가 있으면 `perform:동작:@3`),
 ///   `type:글자`(런처 입력), `key:up|down|return|escape`(런처), `click:글자`(그 글자가 든 첫 링크),
-///   `close`(⌘W), `scrollTo:제목`, `wait:초`, `snap:파일.png`(런처가 떠 있으면 `파일-launcher.png`도)
+///   `close`(⌘W), `scrollTo:제목`, `wait:초`, `snap:파일.png`(런처가 떠 있으면 `파일-launcher.png`도),
+///   `drop:파일,파일`(시작 화면에 끌어다 놓은 것과 같은 경로), `reopen`(Dock 아이콘 누르기와 같은 Apple Event를 자기에게 보냄).
+///   `type`과 `key`는 런처가 떠 있으면 런처, 아니면 시작 화면의 입력칸으로 갑니다.
+/// - `-startScreen YES`: 자동화 실행에서도 문서 없이 켜면 시작 화면을 띄웁니다. 파일 없이 켜면 시작 화면이 뜬 뒤
+///   단계를 시작합니다. 측정값의 `startScreenShows`는 이번 실행에서 시작 화면을 띄운 횟수입니다.
+/// - `-pidFile 파일`: 시작할 때 프로세스 번호를 적습니다(`open`으로 띄운 실행을 그 번호로만 끝내기 위해).
 final class Automation {
     static let shared = Automation()
 
@@ -104,6 +109,9 @@ final class Automation {
     private var stepDelay: TimeInterval = 0.5
     private var didStartSteps = false
     private var stepLog: [[String: Any]] = []
+    /// 자동화 실행에서도 문서 없이 켜면 시작 화면을 띄웁니다.
+    private(set) var allowsStartScreen = false
+    private var pidFile: URL?
 
     var isActive: Bool {
         snapshotURL != nil || metricsURL != nil || exitWhenDone
@@ -150,8 +158,33 @@ final class Automation {
             case "-followLink": followLink = value
             case "-steps": steps = value.split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
             case "-stepDelay": stepDelay = Double(value) ?? stepDelay
+            case "-startScreen": allowsStartScreen = value == "YES"
+            case "-pidFile": pidFile = fileURL(value)
             default: break
             }
+        }
+    }
+
+    func writePIDFileIfNeeded() {
+        guard let pidFile else { return }
+        try? "\(getpid())\n".write(to: pidFile, atomically: true, encoding: .utf8)
+    }
+
+    /// 시작 화면이 떴습니다. 파일 없이 켠 실행이면 여기서 단계를 시작하거나(단계가 있으면), 시작 화면을 찍고 끝냅니다.
+    func startScreenDidShow() {
+        guard isActive, !didFinish else { return }
+        if !steps.isEmpty {
+            guard !didStartSteps else { return }
+            didStartSteps = true
+            stepLog.append(Self.stepState("시작"))
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [self] in runStep(0) }
+            return
+        }
+        // 문서와 함께 켠 실행에서 시작 화면이 떴다면 문서 쪽이 마무리합니다(측정값의 startScreenShows로 드러납니다).
+        guard NSDocumentController.shared.documents.isEmpty else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [self] in
+            guard NSDocumentController.shared.documents.isEmpty else { return }
+            finishWithoutDocument()
         }
     }
 
@@ -168,7 +201,8 @@ final class Automation {
 
     /// 문서를 가져오지 못해 안내 화면이 떴습니다. 그 화면을 찍고 끝냅니다.
     func documentDidFail(_ controller: ReaderWindowController) {
-        guard isActive, !didFinish else { return }
+        // 단계 실행 중이면 단계가 끝까지 가서 마무리합니다(실패 안내도 단계 상태로 기록됩니다).
+        guard isActive, !didFinish, !didStartSteps else { return }
         if case .failed(let title, _, _) = controller.readerController.status { statusHistory.append(title) }
         DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [self] in
             // 기다리는 사이에 문서가 도착했다면 그쪽이 마무리합니다.
@@ -255,7 +289,10 @@ final class Automation {
 
     private func runStep(_ index: Int) {
         guard index < steps.count else {
-            guard let reader = TabRouter.shared.currentReader ?? Self.anyReader() else { exit(1) }
+            guard let reader = TabRouter.shared.currentReader ?? Self.anyReader() else {
+                finishWithoutDocument()
+                return
+            }
             finish(reader)
             return
         }
@@ -274,15 +311,26 @@ final class Automation {
             let tag = parts.count > 1 ? Int(parts[1]) : nil
             Self.performMenuItem(action: NSSelectorFromString(String(parts.first ?? "")), tag: tag, in: router.currentWindow)
         case "type":
-            Launcher.shared.setQuery(argument)
+            Self.activeList?.setQuery(argument)
         case "key":
+            // 입력칸에서 그 키를 누른 것과 같은 경로입니다(esc는 런처면 닫기, 시작 화면이면 입력 지우기).
+            let list = Self.activeList
             switch argument {
-            case "up": Launcher.shared.moveSelection(by: -1)
-            case "down": Launcher.shared.moveSelection(by: 1)
-            case "return": Launcher.shared.activateSelection()
-            case "escape": Launcher.shared.dismiss()
+            case "up": list?.moveSelection(by: -1)
+            case "down": list?.moveSelection(by: 1)
+            case "return": list?.activateSelection()
+            case "escape": list?.onCancel?()
             default: NSLog("mdr: 모르는 키 %@", argument)
             }
+        case "drop":
+            let urls = argument.split(separator: ",").map { URL(fileURLWithPath: (String($0) as NSString).expandingTildeInPath).standardizedFileURL }
+            if let start = StartScreen.shared.controller, StartScreen.shared.isVisible {
+                start.open(urls)
+            } else {
+                NSLog("mdr: 끌어다 놓을 시작 화면이 없습니다")
+            }
+        case "reopen":
+            Self.sendReopenEvent()
         case "click":
             if router.currentReader?.readerController.clickFirstLink(containing: argument) != true {
                 NSLog("mdr: \"%@\"가 든 링크가 없습니다", argument)
@@ -309,6 +357,27 @@ final class Automation {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [self] in
             stepLog.append(Self.stepState(step))
             runStep(index + 1)
+        }
+    }
+
+    /// 키 입력을 받을 입력칸: 런처가 떠 있으면 런처, 아니면 시작 화면
+    private static var activeList: LauncherList? {
+        if Launcher.shared.isVisible { return Launcher.shared.list }
+        if StartScreen.shared.isVisible { return StartScreen.shared.controller?.list }
+        return nil
+    }
+
+    /// Dock 아이콘을 누르면 오는 Apple Event(`rapp`)를 자기에게 보냅니다. AppKit이 받아
+    /// `applicationShouldHandleReopen` → (보이는 창이 없으면) `applicationOpenUntitledFile`로 잇는 실제 경로를 탑니다.
+    private static func sendReopenEvent() {
+        let target = NSAppleEventDescriptor(processIdentifier: getpid())
+        let event = NSAppleEventDescriptor(eventClass: AEEventClass(kCoreEventClass), eventID: AEEventID(kAEReopenApplication),
+                                           targetDescriptor: target, returnID: AEReturnID(kAutoGenerateReturnID),
+                                           transactionID: AETransactionID(kAnyTransactionID))
+        do {
+            _ = try event.sendEvent(options: [.noReply], timeout: 2)
+        } catch {
+            NSLog("mdr: reopen 이벤트를 보내지 못했습니다: %@", error.localizedDescription)
         }
     }
 
@@ -340,6 +409,21 @@ final class Automation {
             state["forward"] = reader.historyDepth.forward
             if case .failed(let title, _, _) = reader.status { state["statusTitle"] = title }
         }
+        if let frame = current?.frame {
+            state["frame"] = [frame.minX, frame.minY, frame.width, frame.height]
+        }
+        let start = StartScreen.shared
+        state["startVisible"] = start.isVisible
+        state["startShows"] = start.showCount
+        if start.isVisible, let controller = start.controller {
+            state["startQuery"] = controller.list.query
+            state["startSelected"] = controller.list.selectedRow
+            state["startRows"] = controller.list.rows.prefix(15).map { ["title": $0.title, "detail": $0.detail, "tag": $0.tag] }
+            state["startRowCount"] = controller.list.rows.count
+            state["startSection"] = controller.sectionText
+            state["startFooter"] = controller.list.footerText
+            state["startFieldFocused"] = controller.isSearchFocused
+        }
         let launcher = Launcher.shared
         state["launcherVisible"] = launcher.isVisible
         if launcher.isVisible {
@@ -354,6 +438,28 @@ final class Automation {
             state["launcherScan"] = launcher.scanSummary
         }
         return state
+    }
+
+    /// 문서 없이 끝납니다(시작 화면 검증). 지금 창을 찍고, 단계 기록과 시작 시간만 남깁니다.
+    private func finishWithoutDocument() {
+        guard !didFinish else { return }
+        didFinish = true
+        if let snapshotURL, let window = TabRouter.shared.currentWindow {
+            snapshot(window, to: snapshotURL)
+        }
+        if let metricsURL {
+            var metrics: [String: Any] = [
+                "launchMs": LaunchClock.snapshot,
+                "startScreenShows": StartScreen.shared.showCount,
+                "documentCount": NSDocumentController.shared.documents.count,
+                "final": Self.stepState("끝"),
+            ]
+            if !steps.isEmpty { metrics["steps"] = stepLog }
+            if let data = try? JSONSerialization.data(withJSONObject: metrics, options: [.prettyPrinted, .sortedKeys]) {
+                try? data.write(to: metricsURL)
+            }
+        }
+        if exitWhenDone { exit(0) }
     }
 
     private func finish(_ controller: ReaderWindowController) {
@@ -393,6 +499,7 @@ final class Automation {
                     .map(\.title)
             }
             metrics["statusHistory"] = statusHistory
+            metrics["startScreenShows"] = StartScreen.shared.showCount
             metrics["contextMenuActions"] = controller.readerController.contextMenuActionsAtFirstLink()
             if let outlineRow { metrics["outlineRowTitle"] = controller.outlineController.title(atRow: outlineRow) ?? "" }
             if !codeBlock.isEmpty { metrics["codeBlock"] = codeBlock }

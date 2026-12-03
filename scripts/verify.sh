@@ -118,6 +118,29 @@ snap "$tabs/index.md" "$out/tabs-launcher.png" -size $size -metrics "$out/tabs-l
 snap "$tabs/index.md" "$out/tabs-links.png" -size $size -metrics "$out/tabs-links.json" -steps \
   "scrollTo:셋째 절;click:두 번째 문서로;click:첫 문서로;perform:selectTabByNumber:@2;perform:goBack:;click:1;perform:goBack:;perform:goForward:"
 
+echo "== 9. 시작 화면(문서 없이 켜기, Dock 아이콘 누르기, 문서나 링크로 켜기)"
+# 파일 없이 켜면 시작 화면이 뜬 뒤 단계를 시작합니다. reopen은 Dock 아이콘을 누르면 오는 Apple Event를 자기에게 보냅니다.
+snap - "$out/start.png" -size $size -startScreen YES -assumeTailscale off -metrics "$out/start.json" -steps \
+  "snap:$out/start-empty.png;perform:showLauncher:;perform:newTab:;drop:$tabs/index.md,$tabs/notes/second.md;wait:1;close;close;reopen;wait:0.3;snap:$out/start-recent.png;type:ind;key:escape;type:sec;key:return;close;reopen;open:$tabs/archive/old-plan.md;close;reopen;url:mdr://100.100.1.1:4000/tok/remote.md;wait:0.5"
+snap - "$out/start-dark.png" -size $size -startScreen YES -appearance dark -metrics "$out/start-dark.json"
+snap "$tabs/index.md" "$out/start-argv.png" -size $size -startScreen YES -metrics "$out/start-argv.json"
+# mdr 명령과 링크 누르기는 LaunchServices(open)로 켭니다. 그 실행은 앱이 스스로 적은 PID로만 끝냅니다.
+app_bundle="${MDR_APP:-build/Build/Products/Debug/mdr.app}"
+open_launch() {
+  local name=$1; shift
+  rm -f "${out:?}/${name:?}.pid"
+  open -n -a "${app_bundle:A}" "$@" --args -startScreen YES -assumeTailscale off -size $size -metrics "$out/$name.json" \
+    -snapshot "$out/$name.png" -exit YES -ApplePersistenceIgnoreState YES -pidFile "$out/$name.pid"
+  for i in {1..40}; do [ -s "$out/$name.json" ] && break; sleep 0.5; done
+  sleep 1
+  local pid=$(cat "$out/$name.pid" 2>/dev/null)
+  if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then echo "  ${name}: 스스로 끝나지 않아 PID $pid를 끝냄" | tee -a "$log"; kill "$pid"; fi
+  rm -f "${out:?}/${name:?}.pid"
+  [ -s "$out/$name.json" ] || { echo "  스냅숏 실패: $name" | tee -a "$log"; failed_snaps=$((failed_snaps + 1)); }
+}
+open_launch start-open-file "$tabs/index.md"
+open_launch start-open-link "mdr://100.100.1.1:4000/tok/remote.md"
+
 echo "== 요약"
 python3 - "$out" "$failed_snaps" <<'PY' | tee "$out/SUMMARY.txt"
 import json, os, subprocess, sys, datetime, statistics
@@ -300,6 +323,38 @@ check("⌘[: 더 돌아갈 곳이 없으면 이 탭을 연 탭으로", k[4]["sel
 check("⌘[와 ⌘]", (k[6]["back"], k[7]["back"], k[7]["forward"], k[8]["back"], k[8]["forward"]) == (1, 0, 1, 1, 0)
       and k[8]["topCharacterIndex"] == k[6]["topCharacterIndex"],
       f'각주 이동 뒤 맨 위 {k[6]["topCharacterIndex"]}, ⌘[ 뒤 {k[7]["topCharacterIndex"]}, ⌘] 뒤 {k[8]["topCharacterIndex"]}')
+
+print("시작 화면")
+s = load("start.json")["steps"]
+def srows(state):
+    return [(r["title"], r["tag"]) for r in state.get("startRows", [])]
+check("문서 없이 켜면 시작 화면, 입력칸에 커서", s[0]["startVisible"] and s[0]["startFieldFocused"] and s[0]["tabs"] == ["mdr"]
+      and s[0]["startShows"] == 1 and s[0]["documentCount"] == 0,
+      f'탭 {s[0]["tabs"]}, 입력칸 커서 {s[0]["startFieldFocused"]}, 목록 제목 "{s[0]["startSection"]}"')
+check("시작 화면의 ⇧⌘P·⌘T는 그 입력칸으로", all(not s[i]["launcherVisible"] and s[i]["tabs"] == ["mdr"] and s[i]["startFieldFocused"] for i in (2, 3)),
+      f'⇧⌘P 뒤 런처 {s[2]["launcherVisible"]}, ⌘T 뒤 탭 {s[3]["tabs"]}')
+check("끌어다 놓기: 첫 문서가 시작 화면 자리에, 나머지는 오른쪽", s[5]["tabs"] == ["index.md", "second.md"] and not s[5]["startVisible"]
+      and s[5]["windowGroups"] == 1 and s[5]["frame"] == s[0]["frame"],
+      f'탭 {s[5]["tabs"]}, 창 {s[5]["windowGroups"]}개, 자리 {s[0]["frame"]} → {s[5]["frame"]}')
+check("Dock 아이콘(rapp): 창이 없으면 시작 화면, 최근 문서는 최근 순", s[7]["tabs"] == [] and s[8]["startVisible"] and s[8]["startShows"] == 2
+      and srows(s[8])[:2] == [("second.md", "최근"), ("index.md", "최근")] and s[8]["startSection"] == "최근 문서" and s[8]["startFieldFocused"],
+      f'창을 모두 닫은 뒤 rapp → 목록 {srows(s[8])}')
+check("시작 화면 검색과 esc", srows(s[11])[0][0] == "index.md" and s[12]["startQuery"] == "" and s[12]["startVisible"]
+      and srows(s[13])[0][0] == "second.md",
+      f'"ind" → {srows(s[11])[0]}, esc 뒤 입력 "{s[12]["startQuery"]}", "sec" → {srows(s[13])[0]}')
+check("검색해 ↩로 연 문서가 그 창의 탭", s[14]["tabs"] == ["second.md"] and not s[14]["startVisible"] and s[14]["frame"] == s[0]["frame"],
+      f'↩ 뒤 탭 {s[14]["tabs"]}, 시작 화면 {s[14]["startVisible"]}')
+check("다른 길(⌘O·Finder와 같은 경로)과 mdr:// 링크도 시작 화면 자리에", s[17]["tabs"] == ["old-plan.md"] and not s[17]["startVisible"]
+      and s[20]["tabs"] == ["remote.md"] and not s[20]["startVisible"] and s[20]["windowGroups"] == 1,
+      f'파일 열기 뒤 {s[17]["tabs"]}, 링크 뒤 {s[20]["tabs"]}')
+launches = {name: load(f"{name}.json") for name in ("start-argv", "start-open-file", "start-open-link")}
+check("문서나 링크로 켜면 시작 화면이 뜨지 않음", all(m.get("startScreenShows") == 0 for m in launches.values())
+      and launches["start-open-link"].get("windowTitle") == "remote.md",
+      ", ".join(f'{k} {v.get("startScreenShows")}번({v.get("windowTitle")})' for k, v in launches.items()))
+dark = load("start-dark.json")["final"]
+light_bg, dark_bg = pixel("start-empty.png", 0.08, 0.6), pixel("start-dark.png", 0.08, 0.6)
+check("시작 화면 배경은 문서 창과 같은 색(라이트·다크)", dark["startVisible"] and len(light_bg) == 3 and min(light_bg) > 0.9
+      and len(dark_bg) == 3 and max(dark_bg) < 0.3, f'배경 픽셀 라이트 {light_bg}, 다크 {dark_bg}')
 
 print("전체 결과:", "통과" if ok else "실패 있음")
 sys.exit(0 if ok else 1)

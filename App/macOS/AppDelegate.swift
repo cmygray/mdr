@@ -4,6 +4,7 @@ import MdrKit
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     func applicationWillFinishLaunching(_ notification: Notification) {
         LaunchClock.mark("appInit")
+        Automation.shared.writePIDFileIfNeeded()
         // 각주 툴팁을 빨리 띄웁니다(시스템 기본은 1초 남짓). 마우스가 멈춰 있을 때만 시간이 흐르므로,
         // 문서 위를 지나가는 중에는 뜨지 않습니다. 사용자가 `defaults write kim.two.mdr NSInitialToolTipDelay`로 바꿀 수 있습니다.
         UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 350])
@@ -35,14 +36,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         DocumentOpener.open(link: link)
     }
 
-    /// 문서 없이 켜거나, 창이 없을 때 Dock 아이콘을 누르면 빈 문서 대신 열기 창을 띄웁니다.
+    /// 문서 없이 켜거나, 창이 없을 때 Dock 아이콘을 누르면 빈 문서 대신 시작 화면을 띄웁니다.
+    /// macOS는 문서 열기 요청(파일, `mdr://` 링크, 창 복원)이 없을 때만 이 hook을 부릅니다. 자동화 실행은
+    /// `-startScreen YES`를 줬을 때만 띄웁니다.
     func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool {
-        !Automation.shared.isActive
+        !Automation.shared.isActive || Automation.shared.allowsStartScreen
     }
 
     func applicationOpenUntitledFile(_ sender: NSApplication) -> Bool {
-        NSApp.activate()
-        NSDocumentController.shared.openDocument(nil)
+        StartScreen.shared.show()
         return true
     }
 
@@ -54,6 +56,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     /// 새 탭을 열고 런처를 띄웁니다(⌘T). 탭 막대의 + 단추도 여기로 옵니다.
     @objc func newTab(_ sender: Any?) {
+        // 시작 화면에서는 빈 탭을 따로 열지 않고 시작 화면의 입력칸으로 갑니다.
+        if StartScreen.shared.focusIfCurrent() { return }
         TabRouter.shared.openBlankTab()
     }
 
@@ -65,6 +69,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// 런처를 띄웁니다(⌘⇧P). 이미 떠 있으면 입력창으로 돌아갑니다.
     @objc func showLauncher(_ sender: Any?) {
         if Launcher.shared.isVisible { Launcher.shared.focus(); return }
+        if StartScreen.shared.focusIfCurrent() { return }
         let current = TabRouter.shared.currentWindow
         let context = (current?.windowController as? ReaderWindowController)
             ?? (current?.windowController as? BlankTabWindowController)?.origin

@@ -14,8 +14,8 @@ final class TabRouter {
     struct Placement {
         weak var host: NSWindow?
         var ordering: NSWindow.OrderingMode = .above
-        /// 새 탭이 자리를 잡으면 닫을 빈 탭(⌘T)
-        weak var replaces: BlankTabWindowController?
+        /// 새 탭이 자리를 잡으면 닫을 자리 표시 창(⌘T의 빈 탭, 시작 화면)
+        weak var replaces: TabPlaceholder?
         /// 문서 안 링크로 연 탭인지. 그러면 `host`가 그 탭을 연 탭입니다(⌘[로 돌아갈 곳).
         var isFromLink = false
     }
@@ -44,6 +44,7 @@ final class TabRouter {
 
     static func isTabWindow(_ window: NSWindow?) -> Bool {
         window?.windowController is ReaderWindowController || window?.windowController is BlankTabWindowController
+            || window?.windowController is StartWindowController
     }
 
     /// 창이 앞에 왔습니다(key가 됐거나, 탭을 골랐거나, 새로 떴습니다).
@@ -117,7 +118,8 @@ final class TabRouter {
     }
 
     /// 새 문서 창을 처음 띄우기 직전에 부릅니다. 정해 둔 자리가 있으면 거기에, 없으면 지금 탭 오른쪽에 붙입니다.
-    /// 정해 둔 자리를 돌려줍니다.
+    /// 시작 화면이 떠 있으면 어느 길로 열었든(시작 화면, ⌘O, Finder, `mdr` 명령, `mdr://` 링크) 그 자리에 들어가고
+    /// 시작 화면은 닫힙니다. 정해 둔 자리를 돌려줍니다.
     @discardableResult
     func place(_ window: NSWindow, for source: DocumentSource?) -> Placement? {
         window.tabbingIdentifier = Self.tabbingIdentifier
@@ -125,7 +127,8 @@ final class TabRouter {
         if let host = placement?.host ?? currentWindow, host !== window, host.tabGroup?.windows.contains(window) != true {
             host.addTabbedWindow(window, ordered: placement?.ordering ?? .above)
         }
-        placement?.replaces?.close()
+        placement?.replaces?.placeholderWasReplaced()
+        StartScreen.shared.documentDidArrive()
         touch(window)
         return placement
     }
@@ -202,8 +205,16 @@ extension Array {
     }
 }
 
+/// 문서 탭이 들어오면 닫히는 자리 표시 창입니다(⌘T의 빈 탭, 시작 화면).
+protocol TabPlaceholder: AnyObject {
+    /// 이 자리에 문서 탭이 들어왔습니다(이미 열려 있던 문서의 탭으로 간 경우도 포함).
+    func placeholderWasReplaced()
+    /// 이 자리에 열려던 문서를 열지 못했습니다.
+    func placeholderOpenFailed()
+}
+
 /// ⌘T가 여는 빈 탭입니다. 문서가 없고, 런처를 닫거나 문서를 고르면 닫힙니다.
-final class BlankTabWindowController: NSWindowController, NSWindowDelegate, NSToolbarDelegate {
+final class BlankTabWindowController: NSWindowController, NSWindowDelegate, NSToolbarDelegate, TabPlaceholder {
     /// 이 빈 탭을 열기 전에 보던 문서 탭
     weak var origin: ReaderWindowController?
     private let split = NSSplitViewController()
@@ -275,6 +286,17 @@ final class BlankTabWindowController: NSWindowController, NSWindowDelegate, NSTo
     func windowWillClose(_ notification: Notification) {
         Launcher.shared.hostWillClose(window)
         TabRouter.shared.blankTabDidClose(self)
+    }
+
+    func placeholderWasReplaced() {
+        close()
+    }
+
+    /// 열지 못했으면 빈 탭을 닫고 떠나온 탭으로 돌아갑니다.
+    func placeholderOpenFailed() {
+        let back = origin?.window
+        close()
+        if let back { TabRouter.shared.select(back) }
     }
 
     func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {

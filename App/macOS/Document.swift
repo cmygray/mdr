@@ -47,7 +47,7 @@ final class Document: NSDocument {
 
     override func read(from url: URL, ofType typeName: String) throws {
         if Automation.shared.isActive {
-            DispatchQueue.main.async { DocumentOpener.openedThisRun.insert(TabRouter.key(for: .file(url))) }
+            DispatchQueue.main.async { DocumentOpener.noteOpenedThisRun(url) }
         }
         let feed = FileDocumentFeed(url: url)
         let snapshot = try feed.read()
@@ -173,6 +173,15 @@ final class Document: NSDocument {
     }
 }
 
+/// 자동화(검증) 실행에서 연 문서를 사용자의 실제 "최근 사용" 목록에 남기지 않습니다.
+/// 다른 동작은 NSDocumentController 그대로입니다. 앱이 처음 만드는 문서 컨트롤러가 `shared`가 되므로 main.swift에서 만듭니다.
+final class MdrDocumentController: NSDocumentController {
+    override func noteNewRecentDocumentURL(_ url: URL) {
+        guard !Automation.shared.isActive else { return }
+        super.noteNewRecentDocumentURL(url)
+    }
+}
+
 /// 문서를 여는 한 곳입니다. `mdr://` 링크, 문서 안의 링크가 모두 여기를 거칩니다.
 enum DocumentOpener {
     /// 원격 문서들이 함께 쓰는 HTTP 클라이언트
@@ -181,27 +190,35 @@ enum DocumentOpener {
     })
 
     private static var isShowingRejection = false
-    /// 이번 실행에서 연 로컬 문서(자동화 실행의 런처는 사용자의 실제 최근 목록 대신 이것만 "최근"으로 씁니다)
-    static var openedThisRun: Set<String> = []
+    /// 이번 실행에서 연 로컬 문서(최근 것이 먼저). 자동화 실행의 런처와 시작 화면은 사용자의 실제 최근 목록 대신
+    /// 이것을 "최근"으로 씁니다. 자동화 실행은 실제 최근 목록에 기록하지도 않습니다(`MdrDocumentController`).
+    private(set) static var openedThisRun: [URL] = []
+
+    static func noteOpenedThisRun(_ url: URL) {
+        let key = TabRouter.key(for: .file(url))
+        openedThisRun.removeAll { TabRouter.key(for: .file($0)) == key }
+        openedThisRun.insert(url, at: 0)
+    }
 
     /// 문서를 엽니다. 이미 열려 있으면 그 탭으로 가고, 아니면 `placement` 자리(없으면 지금 탭 오른쪽)에 새 탭으로 엽니다.
-    static func open(_ source: DocumentSource, at placement: TabRouter.Placement? = nil) {
+    /// `completion`은 열었는지(이미 열려 있던 문서 포함)를 받습니다. 원격 문서는 창을 띄운 뒤 바로 부릅니다.
+    static func open(_ source: DocumentSource, at placement: TabRouter.Placement? = nil, completion: ((Bool) -> Void)? = nil) {
         if let placement { TabRouter.shared.expect(source, at: placement) }
         switch source {
         case .file(let url):
             NSDocumentController.shared.openDocument(withContentsOf: url, display: true) { document, _, _ in
                 // 이미 열려 있던 문서였거나 열지 못했으면 정해 둔 자리가 쓰이지 않고 남습니다.
                 TabRouter.shared.forget(source)
-                if let blank = placement?.replaces {
-                    let origin = blank.origin?.window
-                    blank.close()
-                    if document == nil, let origin { TabRouter.shared.select(origin) }
+                if let replaced = placement?.replaces {
+                    if document == nil { replaced.placeholderOpenFailed() } else { replaced.placeholderWasReplaced() }
                 }
+                completion?(document != nil)
             }
         case .remote(let location):
             openRemote(location)
             TabRouter.shared.forget(source)
-            placement?.replaces?.close()
+            placement?.replaces?.placeholderWasReplaced()
+            completion?(true)
         }
     }
 
