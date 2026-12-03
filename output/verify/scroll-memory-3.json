@@ -84,21 +84,21 @@
 
   ],
   "launchMs" : {
-    "appInit" : 41.100000000000001,
-    "didFinishLaunching" : 73,
-    "displayed" : 141.40000000000001,
-    "fontsRegistered" : 45.600000000000001,
+    "appInit" : 38.5,
+    "didFinishLaunching" : 185.5,
+    "displayed" : 143.19999999999999,
+    "fontsRegistered" : 43.100000000000001,
     "main" : 7.4000000000000004,
-    "parsed" : 72.5,
-    "read" : 71.5,
-    "rendered" : 136.90000000000001,
-    "renderStart" : 131.80000000000001,
-    "tokensLoaded" : 46.5,
-    "willFinishLaunching" : 49.700000000000003,
-    "windowInitEnd" : 127.59999999999999,
-    "windowInitStart" : 91.5,
-    "windowReady" : 131.80000000000001,
-    "windowShown" : 179.59999999999999
+    "parsed" : 70.400000000000006,
+    "read" : 69.5,
+    "rendered" : 138.80000000000001,
+    "renderStart" : 133.69999999999999,
+    "tokensLoaded" : 43.899999999999999,
+    "willFinishLaunching" : 47.299999999999997,
+    "windowInitEnd" : 128.30000000000001,
+    "windowInitStart" : 87.5,
+    "windowReady" : 133.59999999999999,
+    "windowShown" : 179.80000000000001
   },
   "measure" : 544,
   "measuredBodyLineHeights" : [
@@ -115,6 +115,7 @@
   "scrollOffset" : 0,
   "sidebarCollapsed" : false,
   "source" : "<repo>\/fixtures\/02-english-readme.md",
+  "startScreenShows" : 0,
   "statusHistory" : [
 
   ],

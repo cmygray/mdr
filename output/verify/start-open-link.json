@@ -1,0 +1,45 @@
+{
+  "contextMenuActions" : [
+
+  ],
+  "documentCount" : 1,
+  "feedState" : "failed",
+  "fontScale" : 1,
+  "imagePixelWidths" : [
+
+  ],
+  "launchMs" : {
+    "appInit" : 132.09999999999999,
+    "didFinishLaunching" : 272.19999999999999,
+    "fontsRegistered" : 138.5,
+    "main" : 80.099999999999994,
+    "tokensLoaded" : 139.5,
+    "willFinishLaunching" : 143.59999999999999,
+    "windowInitEnd" : 238,
+    "windowInitStart" : 201.90000000000001,
+    "windowReady" : 241.30000000000001,
+    "windowShown" : 270.80000000000001
+  },
+  "measureScale" : 1,
+  "notice" : "",
+  "pendingImageAttachments" : 0,
+  "positionKey" : "",
+  "remoteImages" : {
+    "failed" : 0,
+    "loaded" : 0,
+    "pending" : 0
+  },
+  "sidebarCollapsed" : false,
+  "source" : "mdr:\/\/100.100.1.1:4000\/tok\/remote.md",
+  "startScreenShows" : 0,
+  "statusDetail" : "원격 문서는 Tailscale로만 가져옵니다. 이 기기의 Tailscale을 켜면 자동으로 다시 시도합니다.",
+  "statusHistory" : [
+    "Tailscale 연결이 필요합니다"
+  ],
+  "statusRetryable" : true,
+  "statusTitle" : "Tailscale 연결이 필요합니다",
+  "tokenError" : "",
+  "tokenReloads" : 0,
+  "windowSubtitle" : "100.100.1.1",
+  "windowTitle" : "remote.md"
+}

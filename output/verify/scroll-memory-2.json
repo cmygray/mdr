@@ -50,7 +50,7 @@
   "feedState" : "live",
   "fontScale" : 1,
   "footnoteCount" : 8,
-  "fullLayoutMs" : 23.100000000000001,
+  "fullLayoutMs" : 28.5,
   "headings" : [
     {
       "gapAbove" : -1,
@@ -246,21 +246,21 @@
     1200
   ],
   "launchMs" : {
-    "appInit" : 40.200000000000003,
-    "didFinishLaunching" : 278,
-    "displayed" : 232.69999999999999,
-    "fontsRegistered" : 43.799999999999997,
-    "main" : 6.2000000000000002,
-    "parsed" : 72.400000000000006,
-    "read" : 68.299999999999997,
-    "rendered" : 201.19999999999999,
-    "renderStart" : 175.5,
-    "tokensLoaded" : 44.600000000000001,
-    "willFinishLaunching" : 47.299999999999997,
-    "windowInitEnd" : 168.80000000000001,
-    "windowInitStart" : 97.299999999999997,
-    "windowReady" : 175.40000000000001,
-    "windowShown" : 275.10000000000002
+    "appInit" : 35.799999999999997,
+    "didFinishLaunching" : 242.90000000000001,
+    "displayed" : 203,
+    "fontsRegistered" : 40.100000000000001,
+    "main" : 8.0999999999999996,
+    "parsed" : 78.200000000000003,
+    "read" : 74,
+    "rendered" : 170.5,
+    "renderStart" : 150.40000000000001,
+    "tokensLoaded" : 41,
+    "willFinishLaunching" : 44.299999999999997,
+    "windowInitEnd" : 144.90000000000001,
+    "windowInitStart" : 98.5,
+    "windowReady" : 150.30000000000001,
+    "windowShown" : 239.69999999999999
   },
   "measure" : 496,
   "measuredBodyLineHeights" : [
@@ -277,6 +277,7 @@
   "scrollOffset" : 5867,
   "sidebarCollapsed" : false,
   "source" : "<repo>\/fixtures\/03-images-typesetting.md",
+  "startScreenShows" : 0,
   "statusHistory" : [
 
   ],

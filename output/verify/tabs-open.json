@@ -51,7 +51,7 @@
   "feedState" : "live",
   "fontScale" : 1,
   "footnoteCount" : 1,
-  "fullLayoutMs" : 2.2000000000000002,
+  "fullLayoutMs" : 2.2999999999999998,
   "headings" : [
     {
       "gapAbove" : -1,
@@ -95,21 +95,21 @@
 
   ],
   "launchMs" : {
-    "appInit" : 29.800000000000001,
-    "didFinishLaunching" : 58.600000000000001,
-    "displayed" : 127.2,
-    "fontsRegistered" : 33.5,
-    "main" : 5.5999999999999996,
-    "parsed" : 59.200000000000003,
-    "read" : 57.899999999999999,
-    "rendered" : 126.59999999999999,
-    "renderStart" : 116,
-    "tokensLoaded" : 34.299999999999997,
-    "willFinishLaunching" : 37.100000000000001,
-    "windowInitEnd" : 111.59999999999999,
-    "windowInitStart" : 76.400000000000006,
-    "windowReady" : 115.90000000000001,
-    "windowShown" : 169.30000000000001
+    "appInit" : 42.200000000000003,
+    "didFinishLaunching" : 73.5,
+    "displayed" : 142.69999999999999,
+    "fontsRegistered" : 46.700000000000003,
+    "main" : 6.7000000000000002,
+    "parsed" : 74.200000000000003,
+    "read" : 72.900000000000006,
+    "rendered" : 142.19999999999999,
+    "renderStart" : 131,
+    "tokensLoaded" : 47.399999999999999,
+    "willFinishLaunching" : 50.700000000000003,
+    "windowInitEnd" : 126,
+    "windowInitStart" : 90.900000000000006,
+    "windowReady" : 130.90000000000001,
+    "windowShown" : 184.19999999999999
   },
   "measure" : 496,
   "measuredBodyLineHeights" : [
@@ -129,6 +129,7 @@
   ],
   "sidebarCollapsed" : false,
   "source" : "<repo>\/fixtures\/tabs\/index.md",
+  "startScreenShows" : 0,
   "statusHistory" : [
 
   ],
@@ -138,8 +139,16 @@
       "current" : "index.md",
       "documentCount" : 1,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 0,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "시작",
       "tabs" : [
         "index.md"
@@ -153,8 +162,16 @@
       "current" : "second.md",
       "documentCount" : 2,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 1,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "open:<repo>\/fixtures\/tabs\/notes\/second.md",
       "tabs" : [
         "index.md",
@@ -169,8 +186,16 @@
       "current" : "old-plan.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 2,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "open:<repo>\/fixtures\/tabs\/archive\/old-plan.md",
       "tabs" : [
         "index.md",
@@ -186,8 +211,16 @@
       "current" : "index.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 0,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "perform:selectTabByNumber:@1",
       "tabs" : [
         "index.md",
@@ -203,8 +236,16 @@
       "current" : "second.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 1,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "open:<repo>\/fixtures\/tabs\/notes\/second.md",
       "tabs" : [
         "index.md",
@@ -220,8 +261,16 @@
       "current" : "old-plan.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 2,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "perform:selectTabByNumber:@9",
       "tabs" : [
         "index.md",
@@ -237,8 +286,16 @@
       "current" : "second.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 1,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "perform:selectTabByNumber:@2",
       "tabs" : [
         "index.md",
@@ -254,8 +311,16 @@
       "current" : "old-plan.md",
       "documentCount" : 2,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 1,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "close",
       "tabs" : [
         "index.md",
@@ -270,8 +335,16 @@
       "current" : "second.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 1,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "perform:reopenClosedTab:",
       "tabs" : [
         "index.md",
@@ -287,8 +360,16 @@
       "current" : "index.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 0,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "perform:selectTabByNumber:@1",
       "tabs" : [
         "index.md",
@@ -304,8 +385,16 @@
       "current" : "second.md",
       "documentCount" : 2,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 0,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "close",
       "tabs" : [
         "second.md",
@@ -320,8 +409,16 @@
       "current" : "index.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 0,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "perform:reopenClosedTab:",
       "tabs" : [
         "index.md",
@@ -337,8 +434,16 @@
       "current" : "old-plan.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 2,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "perform:showPreviousTab:",
       "tabs" : [
         "index.md",
@@ -354,8 +459,16 @@
       "current" : "index.md",
       "documentCount" : 3,
       "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
       "launcherVisible" : false,
       "selected" : 0,
+      "startShows" : 0,
+      "startVisible" : false,
       "step" : "perform:showNextTab:",
       "tabs" : [
         "index.md",

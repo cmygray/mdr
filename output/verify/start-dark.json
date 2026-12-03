@@ -1,0 +1,44 @@
+{
+  "documentCount" : 0,
+  "final" : {
+    "current" : "mdr",
+    "documentCount" : 0,
+    "frame" : [
+      80,
+      20,
+      1000,
+      690
+    ],
+    "launcherVisible" : false,
+    "selected" : 0,
+    "startFieldFocused" : true,
+    "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+    "startQuery" : "",
+    "startRowCount" : 1,
+    "startRows" : [
+      {
+        "detail" : "⌘O",
+        "tag" : "",
+        "title" : "파일 선택 창 열기…"
+      }
+    ],
+    "startSection" : "최근에 연 문서가 없습니다",
+    "startSelected" : 0,
+    "startShows" : 1,
+    "startVisible" : true,
+    "step" : "끝",
+    "tabs" : [
+      "mdr"
+    ],
+    "windowGroups" : 1
+  },
+  "launchMs" : {
+    "appInit" : 29.399999999999999,
+    "didFinishLaunching" : 135.30000000000001,
+    "fontsRegistered" : 33.299999999999997,
+    "main" : 6,
+    "tokensLoaded" : 34,
+    "willFinishLaunching" : 36.799999999999997
+  },
+  "startScreenShows" : 1
+}

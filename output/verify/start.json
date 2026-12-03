@@ -1,0 +1,723 @@
+{
+  "contextMenuActions" : [
+
+  ],
+  "documentCount" : 1,
+  "feedState" : "failed",
+  "fontScale" : 1,
+  "imagePixelWidths" : [
+
+  ],
+  "launchMs" : {
+    "appInit" : 28.199999999999999,
+    "didFinishLaunching" : 144.19999999999999,
+    "displayed" : 1665.5,
+    "fontsRegistered" : 32.100000000000001,
+    "main" : 5.5,
+    "parsed" : 1543.3,
+    "read" : 1541.5,
+    "rendered" : 1654.0999999999999,
+    "renderStart" : 1642.2,
+    "tokensLoaded" : 32.799999999999997,
+    "willFinishLaunching" : 38,
+    "windowInitEnd" : 1588.9000000000001,
+    "windowInitStart" : 1550.5999999999999,
+    "windowReady" : 1642.0999999999999,
+    "windowShown" : 1666
+  },
+  "measureScale" : 1,
+  "notice" : "",
+  "pendingImageAttachments" : 0,
+  "positionKey" : "",
+  "remoteImages" : {
+    "failed" : 0,
+    "loaded" : 0,
+    "pending" : 0
+  },
+  "shiftCommandT" : [
+    "닫은 탭 다시 열기"
+  ],
+  "sidebarCollapsed" : false,
+  "source" : "mdr:\/\/100.100.1.1:4000\/tok\/remote.md",
+  "startScreenShows" : 4,
+  "statusDetail" : "원격 문서는 Tailscale로만 가져옵니다. 이 기기의 Tailscale을 켜면 자동으로 다시 시도합니다.",
+  "statusHistory" : [
+
+  ],
+  "statusRetryable" : true,
+  "statusTitle" : "Tailscale 연결이 필요합니다",
+  "steps" : [
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 1,
+      "startRows" : [
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근에 연 문서가 없습니다",
+      "startSelected" : 0,
+      "startShows" : 1,
+      "startVisible" : true,
+      "step" : "시작",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 1,
+      "startRows" : [
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근에 연 문서가 없습니다",
+      "startSelected" : 0,
+      "startShows" : 1,
+      "startVisible" : true,
+      "step" : "snap:<repo>\/output\/verify\/start-empty.png",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 1,
+      "startRows" : [
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근에 연 문서가 없습니다",
+      "startSelected" : 0,
+      "startShows" : 1,
+      "startVisible" : true,
+      "step" : "perform:showLauncher:",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 1,
+      "startRows" : [
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근에 연 문서가 없습니다",
+      "startSelected" : 0,
+      "startShows" : 1,
+      "startVisible" : true,
+      "step" : "perform:newTab:",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 1,
+      "startShows" : 1,
+      "startVisible" : false,
+      "step" : "drop:<repo>\/fixtures\/tabs\/index.md,<repo>\/fixtures\/tabs\/notes\/second.md",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 2,
+      "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 1,
+      "startShows" : 1,
+      "startVisible" : false,
+      "step" : "wait:1",
+      "tabs" : [
+        "index.md",
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "index.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startShows" : 1,
+      "startVisible" : false,
+      "step" : "close",
+      "tabs" : [
+        "index.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "탭 시험: 첫 문서",
+      "windowGroups" : 1
+    },
+    {
+      "current" : "",
+      "documentCount" : 0,
+      "launcherVisible" : false,
+      "selected" : -1,
+      "startShows" : 1,
+      "startVisible" : false,
+      "step" : "close",
+      "tabs" : [
+
+      ],
+      "windowGroups" : 0
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 3,
+      "startRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "최근",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "최근",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근 문서",
+      "startSelected" : 0,
+      "startShows" : 2,
+      "startVisible" : true,
+      "step" : "reopen",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 3,
+      "startRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "최근",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "최근",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근 문서",
+      "startSelected" : 0,
+      "startShows" : 2,
+      "startVisible" : true,
+      "step" : "wait:0.3",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 3,
+      "startRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "최근",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "최근",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근 문서",
+      "startSelected" : 0,
+      "startShows" : 2,
+      "startVisible" : true,
+      "step" : "snap:<repo>\/output\/verify\/start-recent.png",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "ind",
+      "startRowCount" : 3,
+      "startRows" : [
+        {
+          "detail" : "tabs",
+          "tag" : "최근",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "notes",
+          "tag" : "최근",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "찾은 문서 2개",
+      "startSelected" : 0,
+      "startShows" : 2,
+      "startVisible" : true,
+      "step" : "type:ind",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 3,
+      "startRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "최근",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "최근",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근 문서",
+      "startSelected" : 0,
+      "startShows" : 2,
+      "startVisible" : true,
+      "step" : "key:escape",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "sec",
+      "startRowCount" : 2,
+      "startRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "최근",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "찾은 문서 1개",
+      "startSelected" : 0,
+      "startShows" : 2,
+      "startVisible" : true,
+      "step" : "type:sec",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "second.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startShows" : 2,
+      "startVisible" : false,
+      "step" : "key:return",
+      "tabs" : [
+        "second.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "두 번째 문서",
+      "windowGroups" : 1
+    },
+    {
+      "current" : "",
+      "documentCount" : 0,
+      "launcherVisible" : false,
+      "selected" : -1,
+      "startShows" : 2,
+      "startVisible" : false,
+      "step" : "close",
+      "tabs" : [
+
+      ],
+      "windowGroups" : 0
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 3,
+      "startRows" : [
+        {
+          "detail" : "notes",
+          "tag" : "최근",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "최근",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근 문서",
+      "startSelected" : 0,
+      "startShows" : 3,
+      "startVisible" : true,
+      "step" : "reopen",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "old-plan.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startShows" : 3,
+      "startVisible" : false,
+      "step" : "open:<repo>\/fixtures\/tabs\/archive\/old-plan.md",
+      "tabs" : [
+        "old-plan.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "지난 계획",
+      "windowGroups" : 1
+    },
+    {
+      "current" : "",
+      "documentCount" : 0,
+      "launcherVisible" : false,
+      "selected" : -1,
+      "startShows" : 3,
+      "startVisible" : false,
+      "step" : "close",
+      "tabs" : [
+
+      ],
+      "windowGroups" : 0
+    },
+    {
+      "current" : "mdr",
+      "documentCount" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startFieldFocused" : true,
+      "startFooter" : "↑↓ 고르기  ·  ↩ 열기  ·  esc 입력 지우기",
+      "startQuery" : "",
+      "startRowCount" : 4,
+      "startRows" : [
+        {
+          "detail" : "archive",
+          "tag" : "최근",
+          "title" : "old-plan.md"
+        },
+        {
+          "detail" : "notes",
+          "tag" : "최근",
+          "title" : "second.md"
+        },
+        {
+          "detail" : "tabs",
+          "tag" : "최근",
+          "title" : "index.md"
+        },
+        {
+          "detail" : "⌘O",
+          "tag" : "",
+          "title" : "파일 선택 창 열기…"
+        }
+      ],
+      "startSection" : "최근 문서",
+      "startSelected" : 0,
+      "startShows" : 4,
+      "startVisible" : true,
+      "step" : "reopen",
+      "tabs" : [
+        "mdr"
+      ],
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "remote.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startShows" : 4,
+      "startVisible" : false,
+      "statusTitle" : "Tailscale 연결이 필요합니다",
+      "step" : "url:mdr:\/\/100.100.1.1:4000\/tok\/remote.md",
+      "tabs" : [
+        "remote.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "",
+      "windowGroups" : 1
+    },
+    {
+      "back" : 0,
+      "current" : "remote.md",
+      "documentCount" : 1,
+      "forward" : 0,
+      "frame" : [
+        80,
+        20,
+        1000,
+        690
+      ],
+      "launcherVisible" : false,
+      "selected" : 0,
+      "startShows" : 4,
+      "startVisible" : false,
+      "statusTitle" : "Tailscale 연결이 필요합니다",
+      "step" : "wait:0.5",
+      "tabs" : [
+        "remote.md"
+      ],
+      "topCharacterIndex" : 0,
+      "topHeading" : "",
+      "windowGroups" : 1
+    }
+  ],
+  "tokenError" : "",
+  "tokenReloads" : 0,
+  "windowSubtitle" : "100.100.1.1",
+  "windowTitle" : "remote.md"
+}
